@@ -1,4 +1,5 @@
 import json
+from collections import defaultdict
 from pathlib import Path
 from typing import Literal, Protocol
 
@@ -38,25 +39,28 @@ class FileEntitlements:
     """Trusted administrator-owned snapshot. No client claims grant a role."""
 
     def __init__(self, path: str | None) -> None:
-        self.grants = (
-            tuple(Grant.model_validate(g) for g in json.loads(Path(path).read_text()))
-            if path
-            else ()
-        )
+        self.by_account: dict[tuple[str, str, str], Grant | None] = {}
+        grouped: dict[tuple[str, str], list[Grant]] = defaultdict(list)
+        if path:
+            raw = json.loads(Path(path).read_text())
+            if not isinstance(raw, list):
+                raise ValueError("Entitlements must be a list")
+            for item in raw:
+                grant = Grant.model_validate(item)
+                owner = (grant.tenant, grant.subject)
+                key = (*owner, grant.contract_account)
+                # An ambiguous record confers no rights, including directory grants.
+                self.by_account[key] = None if key in self.by_account else grant
+            for grant in self.by_account.values():
+                if grant is not None:
+                    grouped[(grant.tenant, grant.subject)].append(grant)
+        self.by_owner = {owner: tuple(grants) for owner, grants in grouped.items()}
 
     async def partner_grants(self, identity: Identity) -> tuple[Grant, ...]:
-        return tuple(
-            g for g in self.grants if (g.subject, g.tenant) == (identity.subject, identity.tenant)
-        )
+        return self.by_owner.get((identity.tenant, identity.subject), ())
 
     async def resolve(self, identity: Identity, account: str) -> Grant | None:
-        matches = [
-            g
-            for g in self.grants
-            if (g.subject, g.tenant, g.contract_account)
-            == (identity.subject, identity.tenant, account)
-        ]
-        return matches[0] if len(matches) == 1 else None
+        return self.by_account.get((identity.tenant, identity.subject, account))
 
 
 class Policy:

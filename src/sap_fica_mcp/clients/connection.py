@@ -1,8 +1,10 @@
 import asyncio
 import os
 import ssl
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from datetime import timedelta
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -57,10 +59,26 @@ async def session_context(mock: Any = False, timeout: Any = 30) -> Any:
 
 
 @asynccontextmanager
-async def connected(url: Any, token: Any, timeout: Any, transport: Any = None) -> Any:
-    context = await asyncio.to_thread(
-        ssl.create_default_context, cafile=os.environ.get("MCP_CA_BUNDLE")
-    )
+async def user_session(url: str, token: str) -> AsyncIterator[Any]:
+    """Open an MCP session with only the requesting user's delegated token."""
+    async with connected(endpoint(url), token, 30, reuse_tls=True) as value:
+        yield value
+
+
+@lru_cache(maxsize=4)
+def tls_context(cafile: str | None) -> ssl.SSLContext:
+    return ssl.create_default_context(cafile=cafile)
+
+
+@asynccontextmanager
+async def connected(
+    url: Any, token: Any, timeout: Any, transport: Any = None, *, reuse_tls: bool = False
+) -> Any:
+    cafile = os.environ.get("MCP_CA_BUNDLE")
+    if reuse_tls:
+        context = await asyncio.to_thread(tls_context, cafile)
+    else:
+        context = await asyncio.to_thread(ssl.create_default_context, cafile=cafile)
     async with (
         httpx.AsyncClient(
             headers={"Authorization": "Bearer " + token},

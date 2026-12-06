@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     profile: Literal["mock", "local", "production"] = "mock"
     sap_live_enabled: bool = False
     sap_business_partner_enabled: bool = False
-    sap_base_url: str = "https://ibap.sapvista.com:44300"
+    sap_base_url: str = "https://sap.example.invalid"
     sap_read_service_roots: dict[str, str] = Field(default_factory=dict)
     sap_client: str = Field(default="100", pattern=r"^\d{3}$")
     sap_client_cert_path: str | None = None
@@ -24,8 +24,13 @@ class Settings(BaseSettings):
     allowed_origins: list[str] = ["http://localhost:8000"]
     sap_concurrency: int = Field(default=4, ge=1, le=32)
     max_response_bytes: int = Field(default=2_000_000, ge=1024, le=10_000_000)
+    max_collection_bytes: int = Field(default=8_000_000, ge=1024, le=50_000_000)
+    agent_concurrency: int = Field(default=12, ge=1, le=64)
+    agent_user_concurrency: int = Field(default=2, ge=1, le=8)
     max_pages: int = Field(default=20, ge=1, le=100)
     max_items: int = Field(default=10000, ge=1, le=100000)
+    sap_collection_timeout: float = Field(default=45, gt=0, le=120)
+    user_reads_per_minute: int = Field(default=30, ge=1, le=10000)
     request_timeout: float = Field(default=20, gt=0, le=120)
     requests_per_minute: int = Field(default=120, ge=1, le=10000)
 
@@ -95,6 +100,18 @@ class Settings(BaseSettings):
             )
         ):
             raise ValueError("Local live mode requires a loopback MCP endpoint and origins")
+        if (
+            self.sap_live_enabled
+            and self.profile == "production"
+            and (
+                not self.entitlement_file
+                or any(
+                    (urlsplit(value).hostname or "").endswith(".invalid")
+                    for value in (self.sap_base_url, self.oauth_issuer, self.oauth_jwks_url)
+                )
+            )
+        ):
+            raise ValueError("Live production requires an entitlement file and explicit endpoints")
         if self.sap_live_enabled and (
             self.profile not in ("production", "local")
             or not all(

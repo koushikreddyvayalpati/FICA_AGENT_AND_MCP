@@ -1,5 +1,5 @@
 import time
-from collections import deque
+from collections import Counter, deque
 from collections.abc import Awaitable, Callable
 from datetime import date
 from typing import TypeVar
@@ -18,15 +18,24 @@ from sap_fica_mcp.domain.models import (
 from sap_fica_mcp.observability.telemetry import events, latency, tracer
 from sap_fica_mcp.sap.contract_accounts import ContractAccounts
 from sap_fica_mcp.security.audit import audit, correlation_id
-from sap_fica_mcp.security.authorization import Grant, Identity, Policy
+from sap_fica_mcp.security.authorization import BusinessPartnerAccess, Grant, Identity, Policy
 
 T = TypeVar("T")
+Access = TypeVar("Access", Grant, BusinessPartnerAccess)
 
 
 class Service:
-    def __init__(self, adapter: ContractAccounts, policy: Policy, rate: int = 120) -> None:
+    def __init__(
+        self,
+        adapter: ContractAccounts,
+        policy: Policy,
+        rate: int = 120,
+        user_rate: int | None = None,
+    ) -> None:
         self.adapter, self.policy, self.rate = adapter, policy, rate
-        self.calls: deque[float] = deque()
+        self.user_rate = user_rate
+        self.calls: deque[tuple[float, tuple[str, str]]] = deque()
+        self.user_calls: Counter[tuple[str, str]] = Counter()
 
     async def run(
         self,
@@ -54,18 +63,32 @@ class Service:
             operation,
         )
 
-    async def _run(self, identity, object_id, action, authorize, operation):
+    async def _run(
+        self,
+        identity: Identity,
+        object_id: str,
+        action: str,
+        authorize: Callable[[], Awaitable[Access]],
+        operation: Callable[[Access], Awaitable[T]],
+    ) -> T:
         correlation = str(uuid4())
         context_token = correlation_id.set(correlation)
         start = time.monotonic()
         outcome = "error"
         reason = None
         try:
-            while self.calls and self.calls[0] <= start - 60:
-                self.calls.popleft()
-            if len(self.calls) >= self.rate:
+            key = (identity.tenant, identity.subject)
+            while self.calls and self.calls[0][0] <= start - 60:
+                _, expired_key = self.calls.popleft()
+                self.user_calls[expired_key] -= 1
+                if not self.user_calls[expired_key]:
+                    del self.user_calls[expired_key]
+            if len(self.calls) >= self.rate or (
+                self.user_rate is not None and self.user_calls[key] >= self.user_rate
+            ):
                 raise SAPRateLimited()
-            self.calls.append(start)
+            self.calls.append((start, key))
+            self.user_calls[key] += 1
             grant = await authorize()
             with tracer.start_as_current_span(action):
                 result = await operation(grant)

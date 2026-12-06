@@ -111,6 +111,12 @@ Git-ignored. Only blank/example configuration is included. Supply your own
 credentials; never paste them into source files, README examples or commits.
 
 
+## Enterprise staging
+
+For a shared workspace, use the [enterprise staging guide](docs/enterprise-staging.md).
+It covers per-user SSO, SAP entitlements, model routing, and testing a burst of
+employee requests with synthetic data.
+
 ## Network server
 
 ```sh

@@ -142,3 +142,32 @@ def analysis_plan(
         for name in names
     ]
     return {"calls": calls}
+
+
+def workspace_read_plan(question: str, accounts: list[str]) -> list[dict[str, Any]] | None:
+    """Exact workspace starters can select tools without sending the question to a model."""
+    if len(accounts) != 1:
+        return None
+    account = accounts[0]
+    request = question.rsplit("Latest user request:\n", 1)[-1].strip().rstrip(".")
+    scope = {"contract_account": account}
+    if re.fullmatch(rf"Show account details for CA {account}", request, re.IGNORECASE):
+        return [{"name": "get_contract_account", "args": scope}]
+
+    patterns = (
+        ("Compare open and due balances", ("get_fica_open_balance", "get_fica_due_balance"), ""),
+        ("Show open items", ("get_fica_open_items",), ", limit 20"),
+        ("Show aging", ("get_fica_aging",), ""),
+    )
+    for prompt, names, limit in patterns:
+        match = re.fullmatch(
+            rf"{prompt} for CA {account} as of (\d{{4}}-\d{{2}}-\d{{2}}){limit}, excluding statistical items",
+            request,
+            re.IGNORECASE,
+        )
+        if match:
+            args = {**scope, "key_date": match[1], "include_statistical": False}
+            if limit:
+                args["limit"] = 20
+            return [{"name": name, "args": args} for name in names]
+    return None

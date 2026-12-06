@@ -3,6 +3,7 @@ import json
 import re
 import ssl
 import time
+from dataclasses import dataclass
 from typing import Any
 from urllib.parse import urlsplit
 from uuid import uuid4
@@ -10,6 +11,7 @@ from uuid import uuid4
 import httpx
 
 from sap_fica_mcp.domain.errors import (
+    IncompleteResultError,
     SAPAuthenticationError,
     SAPAuthorizationError,
     SAPBusinessError,
@@ -46,6 +48,11 @@ async def error_identifiers(response: httpx.Response, correlation: str) -> dict[
     except (ValueError, AttributeError, TypeError, httpx.HTTPError):
         pass
     return result
+
+
+@dataclass
+class CollectionBudget:
+    remaining: int
 
 
 class SAPClient:
@@ -134,18 +141,22 @@ class SAPClient:
         except httpx.TransportError:
             raise SAPConnectionError() from None
 
-    async def get(self, path: str, params: dict[str, str]) -> dict[str, Any]:
+    async def get(
+        self, path: str, params: dict[str, str], budget: CollectionBudget | None = None
+    ) -> dict[str, Any]:
         self.validate_read_path(path)
         if set(params) - {"$filter", "$select", "$top", "sap-client", "$format"}:
             raise UnsupportedOperation()
         params = {**params, "sap-client": self.settings.sap_client}
         url = str(httpx.URL(self.settings.sap_base_url.rstrip("/") + path, params=params))
-        return await self._read(url)
+        return await self._read(url, budget)
 
-    async def next(self, link: str, initial: str) -> dict[str, Any]:
-        return await self._read(continuation(link, initial))
+    async def next(
+        self, link: str, initial: str, budget: CollectionBudget | None = None
+    ) -> dict[str, Any]:
+        return await self._read(continuation(link, initial), budget)
 
-    async def _read(self, url: str) -> dict[str, Any]:
+    async def _read(self, url: str, budget: CollectionBudget | None) -> dict[str, Any]:
         target, origin = urlsplit(url), urlsplit(self.settings.sap_base_url)
         if (target.scheme, target.netloc) != (origin.scheme, origin.netloc) or target.fragment:
             raise UnsupportedOperation()
@@ -156,6 +167,8 @@ class SAPClient:
             raise SAPServiceUnavailable()
         async with self.semaphore:
             for attempt in range(3):
+                if time.monotonic() < self.open_until:
+                    raise SAPServiceUnavailable()
                 start = time.monotonic()
                 availability.add(1)
                 try:
@@ -187,13 +200,17 @@ class SAPClient:
                             raise SAPDataValidationError()
                         raw = bytearray()
                         async for chunk in response.aiter_bytes(chunk_size=65536):
+                            if budget is not None:
+                                if len(chunk) > budget.remaining:
+                                    raise IncompleteResultError()
+                                budget.remaining -= len(chunk)
                             raw.extend(chunk)
                             if len(raw) > self.settings.max_response_bytes:
                                 raise SAPDataValidationError()
                         size.record(len(raw))
                         try:
                             payload = json.loads(raw, parse_float=str)
-                        except (ValueError, UnicodeError):
+                        except (ValueError, UnicodeError, RecursionError):
                             raise SAPDataValidationError() from None
                         if not isinstance(payload, dict) or "error" in payload:
                             raise SAPDataValidationError()
@@ -211,7 +228,7 @@ class SAPClient:
                             raise SAPConnectionError() from None
                         raise
                     events.add(1, {"event": "sap_retry"})
-                    await asyncio.sleep(0.1 * 2**attempt)
+                    await asyncio.sleep(0.1 * 2**attempt + (uuid4().int % 100) / 1000)
                 finally:
                     latency.record(time.monotonic() - start, {"layer": "sap"})
                     availability.add(-1)

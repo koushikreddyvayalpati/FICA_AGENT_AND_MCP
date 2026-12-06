@@ -1,6 +1,9 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const history = [];
+const starters = document.querySelectorAll('[data-template]');
+const encoder = new TextEncoder();
+let resetting = false;
 let controller;
 let resumeToken = null;
 function el(tag, text, cls) {
@@ -52,44 +55,109 @@ function renderResult(container, event) {
   if (data.brief && !data.summary.includes(data.brief)) {
     container.append(el('h2', 'What this means'), el('p', data.brief, 'brief'));
   }
-  const metadata = data.sections.flatMap(section => (section.details || []).map(table => ({source:section.source, ...table})));
-  if (metadata.length) {
-    const details = el('details'); details.append(el('summary', 'Source scope and retrieval details'), el('pre', JSON.stringify(metadata, null, 2))); container.append(details);
+  if (data.sections.some(section => section.details?.length)) {
+    disclosure(container, 'Source scope and retrieval details', () => JSON.stringify(
+      data.sections.flatMap(section =>
+        (section.details || []).map(table => ({source: section.source, ...table}))
+      ), null, 2
+    ));
   }
-  const detail = el('details'); detail.append(el('summary', data.display_columns?.length ? 'Full source response (all returned fields)' : 'Full agent response'), el('pre', event.response)); container.append(detail);
+  disclosure(container, data.display_columns?.length
+    ? 'Full source response (all returned fields)' : 'Full agent response', () => event.response);
 }
+
+function disclosure(container, title, content) {
+  const details = el('details');
+  details.append(el('summary', title));
+  function populate() {
+    if (!details.open) return;
+    details.append(el('pre', content()));
+    details.removeEventListener('toggle', populate);
+  }
+  details.addEventListener('toggle', populate);
+  container.append(details);
+}
+
 function busy(value) {
-  $('send').disabled = value; $('reset').disabled = value; $('stop').hidden = !value;
-  $('question').disabled = value;
-  document.querySelectorAll('[data-template]').forEach(button => button.disabled = value);
+  $('send').disabled = value;
+  $('reset').disabled = value || !$('conversation').childElementCount;
+  $('stop').hidden = !controller;
+  $('question').readOnly = value;
+  starters.forEach(button => button.disabled = value);
 }
-document.querySelectorAll('[data-template]').forEach(button => button.addEventListener('click', () => {
-  $('question').value = button.dataset.template; $('question').focus();
-}));
-$('reset').addEventListener('click', async () => {
-  if (resumeToken) {
-    try {
-      const response = await fetch('/api/cancel', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({resume_token:resumeToken})});
-      if (!response.ok) { $('notice').textContent = 'Could not cancel the paused request. Please retry.'; return; }
-    } catch { $('notice').textContent = 'Could not reach the server to cancel. Please retry.'; return; }
+
+function requestBody(turns) {
+  const suffix = '],"interactive":true,"resume_token":' + JSON.stringify(resumeToken) + '}';
+  const prefix = '{"messages":[';
+  let size = prefix.length + suffix.length;
+  const messages = [];
+  for (const turn of turns.slice(-40).reverse()) {
+    const message = JSON.stringify(turn);
+    size += encoder.encode(message).length + (messages.length ? 1 : 0);
+    if (size > 200000) break;
+    messages.push(message);
   }
-  resumeToken = null; history.length = 0; $('conversation').replaceChildren(); $('notice').textContent = ''; $('question').value = ''; $('question').focus();});
+  return prefix + messages.reverse().join(',') + suffix;
+}
+
+starters.forEach(button => button.addEventListener('click', () => {
+  $('question').value = button.dataset.template;
+  $('notice').textContent = '';
+  $('question').focus();
+}));
+
+$('reset').addEventListener('click', async () => {
+  if (controller || resetting) return;
+  resetting = true;
+  busy(true);
+  try {
+    if (resumeToken) {
+      const response = await fetch('/api/cancel', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({resume_token: resumeToken}),
+      });
+      if (!response.ok) throw new Error('Could not cancel the paused request. Please retry.');
+    }
+    resumeToken = null;
+    history.length = 0;
+    $('conversation').replaceChildren();
+    $('notice').textContent = '';
+    $('question').value = '';
+    $('question').focus();
+  } catch (error) {
+    $('notice').textContent = error instanceof TypeError
+      ? 'Could not reach the server to cancel. Please retry.' : error.message;
+  } finally {
+    resetting = false;
+    busy(false);
+  }
+});
+
 $('stop').addEventListener('click', () => controller?.abort());
 $('chat').addEventListener('submit', async event => {
   event.preventDefault();
-  const question = $('question').value.trim(); if (!question || controller) return;
+  const question = $('question').value.trim();
+  if (!question || controller || resetting) return;
   if (/\[(account|YYYY-MM-DD)\]/.test(question)) { $('notice').textContent = 'Replace the account and date placeholders before sending.'; return; }
-  history.push({role: 'user', content: question});
+  const turn = {role: 'user', content: question};
   $('conversation').append(el('div', question, 'question'));
   const reply = el('article', undefined, 'reply'); reply.setAttribute('aria-label', 'Agent response');
   const steps = el('ol', undefined, 'steps'); steps.setAttribute('aria-label', 'Execution progress');
-  reply.append(steps); $('conversation').append(reply);
+  const progress = el('details');
+  progress.open = true;
+  progress.append(el('summary', 'Execution steps'), steps);
+  reply.append(progress);
+  $('conversation').append(reply);
   const stepNodes = new Map();
   controller = new AbortController(); busy(true); $('notice').textContent = 'Request started';
   let finished = false;
+  let accepted = false;
   try {
-    const response = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({messages:history.slice(-40), interactive:true, resume_token:resumeToken}), signal:controller.signal});
+    const response = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body:requestBody([...history, turn]), signal:controller.signal});
+    if (response.status === 401) throw new Error('Your sign-in expired. Sign in again and retry.');
     if (!response.ok || !response.body) throw new Error('The request could not start. Please try again.');
+    accepted = true;
     const reader = response.body.getReader(), decoder = new TextDecoder(); let buffer = '';
     while (true) {
       const {value, done} = await reader.read();
@@ -100,14 +168,17 @@ $('chat').addEventListener('submit', async event => {
         const data = frame.split('\n').filter(line => line.startsWith('data: ')).map(line => line.slice(6)).join('\n');
         if (!data) continue;
         const message = JSON.parse(data);
+        if (finished) continue;
         if (message.type === 'step') {
           let node = stepNodes.get(message.step);
           if (!node) {node = el('li'); stepNodes.set(message.step, node); steps.append(node);}
-          node.textContent = message.message; node.dataset.status = message.status;
+          if (node.textContent !== message.message) node.textContent = message.message;
+          node.dataset.status = message.status;
           $('notice').textContent = message.message;
         } else if (message.type === 'interrupt') {
           finished = true; resumeToken = message.resume_token;
           for (const node of stepNodes.values()) if (node.dataset.status === 'running') node.dataset.status = 'paused';
+          progress.open = false;
           if (message.presentation?.sections?.length) renderResult(reply, message);
           reply.append(el('h2', 'Clarification needed'), el('p', message.question));
           reply.append(el('p', 'Paused — answer below to continue, or start a new conversation.', 'warning'));
@@ -115,18 +186,26 @@ $('chat').addEventListener('submit', async event => {
         } else if (message.type === 'result') {
           resumeToken = null;
           finished = true;
-          for (const node of stepNodes.values()) if (node.dataset.status === 'running') node.dataset.status = 'failed';
+          progress.open = false;
           renderResult(reply, message); $('notice').textContent = 'Response ready';
         } else if (message.type === 'error') throw new Error(message.message);
       }
       if (done) break;
     }
     if (!finished) throw new Error('Connection ended before the response completed. Please retry.');
+    history.push(turn);
+    if (history.length > 39) history.shift();
     $('question').value = '';
   } catch (error) {
-    resumeToken = null;
+    if (accepted) resumeToken = null;
     const text = error.name === 'AbortError' ? 'Request stopped. No complete response was received.' : error.message;
-    for (const node of stepNodes.values()) if (node.dataset.status === 'running') node.dataset.status = 'failed';
+    for (const node of stepNodes.values()) if (node.dataset.status === 'running') node.dataset.status = error.name === 'AbortError' ? 'stopped' : 'failed';
+    progress.open = false;
     reply.append(el('p', text, 'warning')); $('notice').textContent = text;
-  } finally {controller = null; busy(false); $('question').focus();}
+  } finally {
+    progress.hidden = stepNodes.size === 0;
+    controller = null;
+    busy(false);
+    if (document.activeElement === document.body) $('question').focus();
+  }
 });
