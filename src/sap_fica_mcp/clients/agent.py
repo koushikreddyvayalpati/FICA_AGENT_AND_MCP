@@ -11,7 +11,7 @@ from types import SimpleNamespace
 from typing import Any
 from uuid import uuid4
 
-from sap_fica_mcp.clients.analysis_intent import analysis_plan
+from sap_fica_mcp.clients.analysis_intent import analysis_plan, workspace_read_plan
 from sap_fica_mcp.clients.connection import session_context
 from sap_fica_mcp.clients.dates import resolve_dates
 from sap_fica_mcp.clients.item_intent import attach_item_fields, exact_item_calls
@@ -30,6 +30,9 @@ async def answer_question(
     approved: Any,
     max_calls: Any = 2,
     use_graph: Any = False,
+    *,
+    retry_tool_reads: bool = True,
+    workspace_starters: bool = False,
 ) -> Any:
     if not 1 <= max_calls <= 6:
         raise ValueError("Call limit must be 1..6")
@@ -125,6 +128,7 @@ async def answer_question(
             max_calls,
             use_graph,
             expected_bp_calls=bp_calls,
+            retry_tool_reads=retry_tool_reads,
         )
 
     accounts = account if isinstance(account, list) else [account]
@@ -221,7 +225,10 @@ async def answer_question(
     exact_calls = (
         analysis["calls"]
         if analysis
-        else exact_item_calls(question, accounts, {t.name: t for t in selected})
+        else (
+            (workspace_read_plan(question, accounts) if workspace_starters else None)
+            or exact_item_calls(question, accounts, {t.name: t for t in selected})
+        )
     )
     planner = None if exact_calls else await asyncio.to_thread(model.bind_tools, schemas)
 
@@ -231,9 +238,14 @@ async def answer_question(
         if exact_calls:
             progress("planning", "complete", "Account, dates and requested data understood")
             return attach_item_fields(split_view(exact_calls, question), consumer.tools)
-        assert planner is not None
+        selected_planner = planner
+        if state.get("repair"):
+            bind_repair = getattr(model, "bind_repair_tools", None)
+            if callable(bind_repair):
+                selected_planner = await asyncio.to_thread(bind_repair, schemas) or planner
+        assert selected_planner is not None
         async with asyncio.timeout(consumer.timeout):
-            response = await planner.ainvoke(
+            response = await selected_planner.ainvoke(
                 [
                     (
                         "system",
@@ -257,7 +269,7 @@ async def answer_question(
         progress(
             "planning",
             "complete",
-            "Tool selection received; checking authorization and account scope",
+            "Tool selection received; checking the plan and account scope",
         )
         return attach_item_fields(
             split_view(response.tool_calls, state["question"]), consumer.tools
@@ -266,7 +278,14 @@ async def answer_question(
     from sap_fica_mcp.clients.workflow import execute_workflow
 
     result = await execute_workflow(
-        plan, consumer, question, accounts, approved, max_calls, use_graph
+        plan,
+        consumer,
+        question,
+        accounts,
+        approved,
+        max_calls,
+        use_graph,
+        retry_tool_reads=retry_tool_reads,
     )
     if analysis and analysis.get("analysis_kind") == "customer_behavior":
         from sap_fica_mcp.clients.customer_behavior import behavior_summary
@@ -307,6 +326,7 @@ AGENT_ENV_KEYS = frozenset(
         "LANGSMITH_API_KEY",
         "MCP_MODEL_PROVIDER",
         "MCP_MODEL",
+        "MCP_REPAIR_MODEL",
         "MCP_MODEL_MAX_TOKENS",
         "MCP_APPROVED_TOOLS",
         "MCP_URL",

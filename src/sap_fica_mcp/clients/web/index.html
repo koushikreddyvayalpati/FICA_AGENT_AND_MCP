@@ -1,8 +1,46 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FI-CA • Account workspace</title><link rel="stylesheet" href="/assets/style.css"><script src="/assets/app.js" defer></script></head>
-<body><header><a href="/" class="brand">FI-CA <span>Account workspace</span></a><span class="badge">Live SAP · Read only</span></header>
-<main><section class="intro"><p class="eyebrow">YOUR FI-CA ASSISTANT</p><h1>From account questions<br>to clear answers.</h1><p>Explore balances, open items, and aging with traceable SAP data.</p></section>
-<section aria-label="Workflow starters" class="starters"><button data-template="Show account details for CA ">Account overview <span>Master data & relationships ↗</span></button><button data-template="Compare open and due balances for CA [account] as of [YYYY-MM-DD], excluding statistical items.">Balance review <span>Open & due by currency ↗</span></button><button data-template="Show open items for CA [account] as of [YYYY-MM-DD], limit 20, excluding statistical items.">Open items <span>Document-level detail ↗</span></button><button data-template="Show aging for CA [account] as of [YYYY-MM-DD], excluding statistical items.">Aging review <span>Overdue amounts by bucket ↗</span></button></section>
-<div id="conversation" aria-label="Conversation"></div>
-<form id="chat"><label for="question">What would you like to look up?</label><textarea id="question" rows="3" maxlength="4000" required placeholder="Compare open and due balances for CA … as of YYYY-MM-DD"></textarea><div class="composer-footer"><span>Include a contract account and key date for balances.</span><button type="button" id="stop" hidden>Stop</button><button type="submit" id="send">Ask assistant ↗</button></div></form>
-<div class="foot"><span>Amounts are shown exactly as returned. No cross-currency totals.</span><button id="reset" type="button">New conversation</button></div><p id="notice" role="status" aria-live="polite"></p></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAP FI-CA Account Workspace</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand">SAP FI-CA</span>
+      <span class="badge">Read only</span>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="workspace-title">
+      <div>
+        <h1 id="workspace-title">Account workspace</h1>
+        <p>Look up contract accounts, balances, open items, and aging.</p>
+      </div>
+      <button id="reset" class="secondary" type="button" disabled>New conversation</button>
+    </section>
+    <section aria-label="Workflow starters" class="starters">
+      <button type="button" data-template="Show account details for CA [account].">Account overview</button>
+      <button type="button" data-template="Compare open and due balances for CA [account] as of [YYYY-MM-DD], excluding statistical items.">Balance review</button>
+      <button type="button" data-template="Show open items for CA [account] as of [YYYY-MM-DD], limit 20, excluding statistical items.">Open items</button>
+      <button type="button" data-template="Show aging for CA [account] as of [YYYY-MM-DD], excluding statistical items.">Aging review</button>
+    </section>
+    <section id="conversation" aria-label="Conversation"></section>
+    <form id="chat">
+      <label for="question">Ask about an account</label>
+      <textarea id="question" rows="3" maxlength="4000" required aria-describedby="question-hint" placeholder="Compare open and due balances for CA … as of YYYY-MM-DD"></textarea>
+      <div class="composer-footer">
+        <span id="question-hint">Include the contract account and a key date for balance requests.</span>
+        <div class="actions">
+          <button type="button" id="stop" class="secondary" hidden>Stop</button>
+          <button type="submit" id="send">Send question</button>
+        </div>
+      </div>
+      <p id="notice" role="status"></p>
+    </form>
+  </main>
+</body>
+</html>

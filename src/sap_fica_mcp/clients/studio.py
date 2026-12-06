@@ -3,7 +3,10 @@
 import asyncio
 import json
 import os
+import re
 import time
+from collections.abc import Callable
+from contextlib import AbstractAsyncContextManager
 from typing import Annotated, Any, Literal
 from uuid import uuid4
 
@@ -33,13 +36,54 @@ class StudioPlanner:
         self.provider = provider
 
     def bind_tools(self, schemas: Any) -> Any:
+        return self._bind(schemas)
+
+    def bind_repair_tools(self, schemas: Any) -> Any | None:
+        model = os.getenv("MCP_REPAIR_MODEL")
+        return self._bind(schemas, model) if model else None
+
+    def _bind(self, schemas: Any, model_override: str | None = None) -> Any:
         from langchain.chat_models import init_chat_model
 
-        model, options = model_config(self.provider)
+        profile = (
+            None if self.provider == os.getenv("MCP_MODEL_PROVIDER", "openai") else self.provider
+        )
+        model, options = model_config(profile, model_override=model_override)
         return init_chat_model(model, **options).bind_tools(schemas)
 
 
-async def live_request(state: dict[str, Any]) -> dict[str, Any]:
+class UnsupportedWorkspaceRequest(ValueError):
+    pass
+
+
+def check_workspace_scope(question: str) -> None:
+    text = question.strip()
+    if re.match(
+        r"^(?:please\s+)?(?:post|reverse|void|adjust|create|update|delete|write\s+off)\s+"
+        r"(?:(?:a|an|the|this|that)\s+)?(?:payment|invoice|balance|document|account|charge|credit)\b",
+        text,
+        re.IGNORECASE,
+    ):
+        raise UnsupportedWorkspaceRequest(
+            "The workspace only reads SAP data. Use your approved SAP workflow for changes."
+        )
+    if re.match(
+        r"^(?:please\s+)?(?:list|show|export|download|report on|compare)\s+"
+        r"(?:all|every)\s+(?:contract accounts?|accounts?|customers?|business partners?)\b",
+        text,
+        re.IGNORECASE,
+    ):
+        raise UnsupportedWorkspaceRequest(
+            "Bulk account requests belong in an approved reporting workflow. "
+            "For a lookup, specify up to three contract accounts."
+        )
+
+
+async def live_request(
+    state: dict[str, Any],
+    *,
+    open_session: Callable[[], AbstractAsyncContextManager[Any]] | None = None,
+) -> dict[str, Any]:
     """Every run opens a fresh authenticated MCP session; no credentials enter state."""
     deadline_token = workflow_deadline.set(time.monotonic() + 85)
     run_id = str(uuid4())
@@ -48,6 +92,8 @@ async def live_request(state: dict[str, Any]) -> dict[str, Any]:
     result: dict[str, Any]
     progress("validation", "running", "Checking the question and account context")
     try:
+        if open_session is not None:
+            check_workspace_scope(state["messages"][-1]["content"])
         if state.get("messages"):
             # Chat identity comes from human messages, never stale form fields or assistant output.
             payload = chat_request(state["messages"])
@@ -67,7 +113,12 @@ async def live_request(state: dict[str, Any]) -> dict[str, Any]:
         stage = "mcp_connection"
         progress("connection", "running", "Connecting to the live SAP tool service")
         async with asyncio.timeout(90):
-            async with session_context(mock=False) as (session, initialized):
+            async with (
+                open_session() if open_session else session_context(mock=False) as (
+                    session,
+                    initialized,
+                )
+            ):
                 consumer = Consumer(session, initialized, "live-server")
                 progress("connection", "complete", "Connected to the tool service")
                 stage = "tool_discovery"
@@ -102,7 +153,20 @@ async def live_request(state: dict[str, Any]) -> dict[str, Any]:
                         approved,
                         use_graph=True,
                         max_calls=6,
+                        **(
+                            {"retry_tool_reads": False, "workspace_starters": True}
+                            if open_session is not None
+                            else {}
+                        ),
                     )
+    except UnsupportedWorkspaceRequest as error:
+        result = {
+            "status": "BLOCKED",
+            "grounded": False,
+            "classification": "unsupported_operation",
+            "stage": "input_validation",
+            "reason": str(error),
+        }
     except ChatClarification as error:
         result = {
             "status": "BLOCKED",
@@ -172,10 +236,11 @@ async def live_request(state: dict[str, Any]) -> dict[str, Any]:
         "classification": result.get("classification"),
         "invalid_fields": result.get("invalid_fields", []),
     }
-    try:
-        await asyncio.to_thread(private_json, f"artifacts/studio/{run_id}.json", trace)
-    except OSError:
-        result["trace_status"] = "unavailable"
+    if open_session is None:
+        try:
+            await asyncio.to_thread(private_json, f"artifacts/studio/{run_id}.json", trace)
+        except OSError:
+            result["trace_status"] = "unavailable"
     response = result.get("answer") or result.get("reason") or result["status"]
     if "tools" in result:
         response = "Available read-only tools (source: tools/list; status: PASS):\n" + "\n".join(

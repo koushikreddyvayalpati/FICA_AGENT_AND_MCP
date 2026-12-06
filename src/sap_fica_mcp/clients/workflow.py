@@ -57,6 +57,8 @@ async def execute_workflow(
     max_calls: int,
     use_graph: bool,
     expected_bp_calls: list[dict[str, Any]] | None = None,
+    *,
+    retry_tool_reads: bool = True,
 ) -> dict[str, Any]:
     """Same bounded state transitions for CLI and LangGraph; no hidden recursive plans."""
     question = resolve_dates(question)
@@ -332,7 +334,8 @@ async def execute_workflow(
             "attempts": state.get("attempts", 0) + 1,
         }
         retry = (
-            result["status"] == "FAIL"
+            retry_tool_reads
+            and result["status"] == "FAIL"
             and result.get("classification") in TRANSIENT
             and state.get("attempts", 0) == 0
             and deadline - time.monotonic() > 0.25

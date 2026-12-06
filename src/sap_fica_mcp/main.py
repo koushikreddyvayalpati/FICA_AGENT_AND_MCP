@@ -32,7 +32,10 @@ def create_app() -> Starlette:
         else UnverifiedContractAccounts()
     )
     service = Service(
-        adapter, Policy(FileEntitlements(settings.entitlement_file)), settings.requests_per_minute
+        adapter,
+        Policy(FileEntitlements(settings.entitlement_file)),
+        settings.requests_per_minute,
+        settings.user_reads_per_minute if settings.profile == "production" else None,
     )
     server = create_server(settings, service, verifier)
     app = server.streamable_http_app()

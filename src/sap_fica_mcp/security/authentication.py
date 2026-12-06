@@ -2,11 +2,13 @@ import asyncio
 import json
 import time
 from typing import Any, Protocol
+
 import httpx
 import jwt
 from mcp.server.auth.provider import AccessToken
-from sap_fica_mcp.settings import Settings
+
 from sap_fica_mcp.security.authorization import Identity
+from sap_fica_mcp.settings import Settings
 
 
 class VerifiedToken(AccessToken):
@@ -26,15 +28,15 @@ class JWTVerifier:
         self.settings, self.client, self.revocations = settings, client, revocations
         self.keys: dict[str, Any] = {}
         self.fetched = float("-inf")
+        self.last_attempt = float("-inf")
         self.lock = asyncio.Lock()
 
     async def refresh(self) -> None:
         async with self.lock:
-            if time.monotonic() - self.fetched < 10:
+            if time.monotonic() - self.last_attempt < 10:
                 return
             # A failed refresh also consumes the refresh budget.
-            self.fetched = time.monotonic()
-            self.keys = {}
+            self.last_attempt = time.monotonic()
             async with self.client.stream(
                 "GET", self.settings.oauth_jwks_url, follow_redirects=False
             ) as response:
@@ -46,21 +48,25 @@ class JWTVerifier:
                     if len(raw) > 128000:
                         raise ValueError("JWKS too large")
                 data = json.loads(raw)
-            keys = data["keys"]
+            keys = data.get("keys") if isinstance(data, dict) else None
             if not isinstance(keys, list) or len(keys) > 32:
                 raise ValueError("Invalid JWKS")
             parsed: dict[str, Any] = {}
             for key in keys:
                 if (
-                    key.get("kty") != "RSA"
+                    not isinstance(key, dict)
+                    or key.get("kty") != "RSA"
                     or key.get("use", "sig") != "sig"
                     or key.get("alg", "RS256") != "RS256"
                 ):
                     continue
-                if key["kid"] in parsed:
+                if not isinstance(key.get("kid"), str) or key["kid"] in parsed:
                     raise ValueError("Duplicate key")
                 parsed[key["kid"]] = jwt.PyJWK.from_dict(key, algorithm="RS256").key
+            if not parsed:
+                raise ValueError("No signing keys in JWKS")
             self.keys = parsed
+            self.fetched = time.monotonic()
 
     async def verify_token(self, token: str) -> AccessToken | None:
         try:
@@ -71,6 +77,8 @@ class JWTVerifier:
                 return None
             if time.monotonic() - self.fetched > 300 or header["kid"] not in self.keys:
                 await self.refresh()
+            if time.monotonic() - self.fetched > 300:
+                return None
             key = self.keys.get(header["kid"])
             if key is None:
                 return None
@@ -102,5 +110,5 @@ class JWTVerifier:
                 resource=self.settings.oauth_audience,
                 identity=identity,
             )
-        except (jwt.PyJWTError, ValueError, KeyError, TypeError, httpx.HTTPError):
+        except (jwt.PyJWTError, ValueError, KeyError, TypeError, RecursionError, httpx.HTTPError):
             return None

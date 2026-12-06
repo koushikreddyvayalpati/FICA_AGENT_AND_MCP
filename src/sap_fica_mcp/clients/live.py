@@ -149,6 +149,8 @@ def local_settings() -> Settings:
         "sap_concurrency",
         "request_timeout",
         "max_pages",
+        "max_collection_bytes",
+        "sap_collection_timeout",
         "max_items",
         "max_response_bytes",
         "requests_per_minute",

@@ -52,6 +52,7 @@ def create_server(settings: Settings, service: Service, verifier: TokenVerifier)
             issuer_url=AnyHttpUrl(settings.oauth_issuer),
             resource_server_url=AnyHttpUrl(settings.oauth_audience),
             required_scopes=["fica.read"],
+            validate_token_resource=False,  # JWTVerifier checks the configured audience.
         ),
         transport_security=TransportSecuritySettings(
             enable_dns_rebinding_protection=True,

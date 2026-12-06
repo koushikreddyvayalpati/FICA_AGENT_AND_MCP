@@ -74,6 +74,16 @@ def present_answer(answer: dict[str, Any], response: str) -> dict[str, Any]:
                     "Security-deposit data requires account-wide read permission. "
                     "Ask your administrator to review this account's grant; company-only access is insufficient."
                 )
+            classification = result.get("classification")
+            if classification == "IncompleteResultError":
+                section["notes"].append(
+                    "SAP returned an incomplete or oversized collection. Narrow the account or "
+                    "date selection, or use the approved reporting workflow."
+                )
+            elif classification == "SAPRateLimited":
+                section["notes"].append(
+                    "The SAP read limit was reached. Wait briefly before retrying."
+                )
             summary.append(note + " No financial value is available.")
         else:
             output = result.get("output")
