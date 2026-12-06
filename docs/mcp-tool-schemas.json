@@ -1,0 +1,675 @@
+{
+  "mode": "mock",
+  "initialize": {
+    "protocolVersion": "2025-11-25",
+    "capabilities": {
+      "experimental": {},
+      "prompts": {
+        "listChanged": false
+      },
+      "resources": {
+        "subscribe": false,
+        "listChanged": false
+      },
+      "tools": {
+        "listChanged": false
+      }
+    },
+    "serverInfo": {
+      "name": "SAP FI-CA read-only",
+      "version": "1.27.0"
+    }
+  },
+  "tools": [
+    {
+      "name": "get_contract_account",
+      "description": "Read the authorized account's minimal attributes. SYNTHETIC development data.",
+      "inputSchema": {
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Contract Account",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract_account"
+        ],
+        "title": "get_contract_accountArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Contract Account",
+            "type": "string"
+          },
+          "approved_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Approved Name"
+          },
+          "business_partners": {
+            "items": {
+              "pattern": "^[0-9]{1,20}$",
+              "type": "string"
+            },
+            "title": "Business Partners",
+            "type": "array"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Category"
+          }
+        },
+        "required": [
+          "contract_account",
+          "business_partners"
+        ],
+        "title": "Account",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_fica_open_balance",
+      "description": "Sum signed open amounts per currency after authorization; synthetic as-of 2026-01-31 only.",
+      "inputSchema": {
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Contract Account",
+            "type": "string"
+          },
+          "business_partner": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9]{1,20}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Business Partner"
+          },
+          "key_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Key Date"
+          },
+          "include_statistical": {
+            "default": false,
+            "title": "Include Statistical",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "contract_account"
+        ],
+        "title": "get_fica_open_balanceArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "CurrencyBalance": {
+            "additionalProperties": false,
+            "properties": {
+              "currency": {
+                "pattern": "^[A-Z]{3}$",
+                "title": "Currency",
+                "type": "string"
+              },
+              "amount": {
+                "pattern": "^[+-]?[0-9]+(\\.[0-9]+)?$",
+                "title": "Amount",
+                "type": "string"
+              }
+            },
+            "required": [
+              "currency",
+              "amount"
+            ],
+            "title": "CurrencyBalance",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Contract Account",
+            "type": "string"
+          },
+          "business_partner": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9]{1,20}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Business Partner"
+          },
+          "key_date": {
+            "format": "date",
+            "title": "Key Date",
+            "type": "string"
+          },
+          "balances": {
+            "items": {
+              "$ref": "#/$defs/CurrencyBalance"
+            },
+            "title": "Balances",
+            "type": "array"
+          },
+          "item_count": {
+            "title": "Item Count",
+            "type": "integer"
+          },
+          "include_statistical": {
+            "title": "Include Statistical",
+            "type": "boolean"
+          },
+          "calculation_source": {
+            "title": "Calculation Source",
+            "type": "string"
+          },
+          "completeness": {
+            "const": "complete",
+            "default": "complete",
+            "title": "Completeness",
+            "type": "string"
+          },
+          "record_status": {
+            "enum": [
+              "no_records",
+              "records"
+            ],
+            "title": "Record Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract_account",
+          "business_partner",
+          "key_date",
+          "balances",
+          "item_count",
+          "include_statistical",
+          "calculation_source",
+          "record_status"
+        ],
+        "title": "Balance",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_fica_due_balance",
+      "description": "Return SAP due amounts separately from open amounts; synthetic fixture only.",
+      "inputSchema": {
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Contract Account",
+            "type": "string"
+          },
+          "key_date": {
+            "format": "date",
+            "title": "Key Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract_account",
+          "key_date"
+        ],
+        "title": "get_fica_due_balanceArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "CurrencyBalance": {
+            "additionalProperties": false,
+            "properties": {
+              "currency": {
+                "pattern": "^[A-Z]{3}$",
+                "title": "Currency",
+                "type": "string"
+              },
+              "amount": {
+                "pattern": "^[+-]?[0-9]+(\\.[0-9]+)?$",
+                "title": "Amount",
+                "type": "string"
+              }
+            },
+            "required": [
+              "currency",
+              "amount"
+            ],
+            "title": "CurrencyBalance",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Contract Account",
+            "type": "string"
+          },
+          "business_partner": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9]{1,20}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Business Partner"
+          },
+          "key_date": {
+            "format": "date",
+            "title": "Key Date",
+            "type": "string"
+          },
+          "balances": {
+            "items": {
+              "$ref": "#/$defs/CurrencyBalance"
+            },
+            "title": "Balances",
+            "type": "array"
+          },
+          "item_count": {
+            "title": "Item Count",
+            "type": "integer"
+          },
+          "include_statistical": {
+            "title": "Include Statistical",
+            "type": "boolean"
+          },
+          "calculation_source": {
+            "title": "Calculation Source",
+            "type": "string"
+          },
+          "completeness": {
+            "const": "complete",
+            "default": "complete",
+            "title": "Completeness",
+            "type": "string"
+          },
+          "record_status": {
+            "enum": [
+              "no_records",
+              "records"
+            ],
+            "title": "Record Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract_account",
+          "business_partner",
+          "key_date",
+          "balances",
+          "item_count",
+          "include_statistical",
+          "calculation_source",
+          "record_status"
+        ],
+        "title": "Balance",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_fica_balance_breakdown",
+      "description": "Read a bounded item summary; reports truncation. Synthetic fixture only.",
+      "inputSchema": {
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Contract Account",
+            "type": "string"
+          },
+          "limit": {
+            "default": 20,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "contract_account"
+        ],
+        "title": "get_fica_balance_breakdownArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "BreakdownItem": {
+            "additionalProperties": false,
+            "properties": {
+              "document": {
+                "pattern": "^[0-9]{1,20}$",
+                "title": "Document",
+                "type": "string"
+              },
+              "bp_item": {
+                "pattern": "^[0-9]{1,20}$",
+                "title": "Bp Item",
+                "type": "string"
+              },
+              "sub_item": {
+                "pattern": "^[0-9]{1,20}$",
+                "title": "Sub Item",
+                "type": "string"
+              },
+              "repetition_item": {
+                "pattern": "^[0-9]{1,20}$",
+                "title": "Repetition Item",
+                "type": "string"
+              },
+              "open_amount": {
+                "pattern": "^[+-]?[0-9]+(\\.[0-9]+)?$",
+                "title": "Open Amount",
+                "type": "string"
+              },
+              "currency": {
+                "pattern": "^[A-Z]{3}$",
+                "title": "Currency",
+                "type": "string"
+              },
+              "due_date": {
+                "format": "date",
+                "title": "Due Date",
+                "type": "string"
+              },
+              "statistical": {
+                "title": "Statistical",
+                "type": "boolean"
+              },
+              "clearing_status": {
+                "title": "Clearing Status",
+                "type": "string"
+              }
+            },
+            "required": [
+              "document",
+              "bp_item",
+              "sub_item",
+              "repetition_item",
+              "open_amount",
+              "currency",
+              "due_date",
+              "statistical",
+              "clearing_status"
+            ],
+            "title": "BreakdownItem",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/BreakdownItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total_item_count": {
+            "title": "Total Item Count",
+            "type": "integer"
+          },
+          "truncated": {
+            "title": "Truncated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "total_item_count",
+          "truncated"
+        ],
+        "title": "Breakdown",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_dunning_history",
+      "description": "SYNTHETIC dunning history, maximum 366-day range. Live integration unverified.",
+      "inputSchema": {
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Contract Account",
+            "type": "string"
+          },
+          "from_date": {
+            "format": "date",
+            "title": "From Date",
+            "type": "string"
+          },
+          "to_date": {
+            "format": "date",
+            "title": "To Date",
+            "type": "string"
+          },
+          "limit": {
+            "default": 20,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "contract_account",
+          "from_date",
+          "to_date"
+        ],
+        "title": "get_dunning_historyArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "DunningNotice": {
+            "additionalProperties": false,
+            "properties": {
+              "run_date": {
+                "format": "date",
+                "title": "Run Date",
+                "type": "string"
+              },
+              "level": {
+                "title": "Level",
+                "type": "string"
+              },
+              "amount": {
+                "pattern": "^[+-]?[0-9]+(\\.[0-9]+)?$",
+                "title": "Amount",
+                "type": "string"
+              },
+              "currency": {
+                "pattern": "^[A-Z]{3}$",
+                "title": "Currency",
+                "type": "string"
+              },
+              "reversed": {
+                "title": "Reversed",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "run_date",
+              "level",
+              "amount",
+              "currency",
+              "reversed"
+            ],
+            "title": "DunningNotice",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "result": {
+            "items": {
+              "$ref": "#/$defs/DunningNotice"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "get_dunning_historyOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_dunning_items",
+      "description": "SYNTHETIC dunning item summaries. Live integration unverified.",
+      "inputSchema": {
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Contract Account",
+            "type": "string"
+          },
+          "limit": {
+            "default": 20,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "contract_account"
+        ],
+        "title": "get_dunning_itemsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "DunningItem": {
+            "additionalProperties": false,
+            "properties": {
+              "document": {
+                "pattern": "^[0-9]{1,20}$",
+                "title": "Document",
+                "type": "string"
+              },
+              "due_date": {
+                "format": "date",
+                "title": "Due Date",
+                "type": "string"
+              },
+              "amount": {
+                "pattern": "^[+-]?[0-9]+(\\.[0-9]+)?$",
+                "title": "Amount",
+                "type": "string"
+              },
+              "level": {
+                "title": "Level",
+                "type": "string"
+              },
+              "currency": {
+                "pattern": "^[A-Z]{3}$",
+                "title": "Currency",
+                "type": "string"
+              }
+            },
+            "required": [
+              "document",
+              "due_date",
+              "amount",
+              "level",
+              "currency"
+            ],
+            "title": "DunningItem",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "result": {
+            "items": {
+              "$ref": "#/$defs/DunningItem"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "get_dunning_itemsOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "resources": [],
+  "resource_templates": [],
+  "prompts": []
+}

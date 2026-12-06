@@ -1,0 +1,4725 @@
+{
+  "payments": {
+    "file": "xmlmetadat/api_cabuspartpayment.xml",
+    "sha256": "7aa16d91f344357ec4ed539866ffc10f20f69bf5df6e3d790db6ad2af0d3c21c",
+    "namespace": "com.sap.gateway.srvd_a2x.api_cabuspartpayment.v0001",
+    "types": {
+      "BusPartPaymentType": {
+        "keys": [
+          "CADocumentContainerUUID"
+        ],
+        "properties": {
+          "CADocumentContainerUUID": {
+            "Name": "CADocumentContainerUUID",
+            "Type": "Edm.Guid",
+            "Nullable": "false"
+          },
+          "CAPaymentDocument": {
+            "Name": "CAPaymentDocument",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CADocumentOriginCode": {
+            "Name": "CADocumentOriginCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CADocumentOriginCodeName": {
+            "Name": "CADocumentOriginCodeName",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "40"
+          },
+          "CADocumentContainerRefType": {
+            "Name": "CADocumentContainerRefType",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CADocumentContainerRefTypeText": {
+            "Name": "CADocumentContainerRefTypeText",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "50"
+          },
+          "CreationDate": {
+            "Name": "CreationDate",
+            "Type": "Edm.Date"
+          },
+          "CreationTime": {
+            "Name": "CreationTime",
+            "Type": "Edm.TimeOfDay",
+            "Nullable": "false"
+          },
+          "DisplayCurrency": {
+            "Name": "DisplayCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAPaymentAmountInDC": {
+            "Name": "CAPaymentAmountInDC",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "23",
+            "Scale": "variable"
+          }
+        },
+        "navigation": {
+          "Parameters": {
+            "Name": "Parameters",
+            "Type": "com.sap.gateway.srvd_a2x.api_cabuspartpayment.v0001.BusPartPaymentParameters",
+            "Nullable": "false"
+          }
+        }
+      },
+      "BusPartPaymentParameters": {
+        "keys": [
+          "P_DisplayCurrency"
+        ],
+        "properties": {
+          "P_DisplayCurrency": {
+            "Name": "P_DisplayCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          }
+        },
+        "navigation": {
+          "Set": {
+            "Name": "Set",
+            "Type": "Collection(com.sap.gateway.srvd_a2x.api_cabuspartpayment.v0001.BusPartPaymentType)",
+            "Partner": "Parameters",
+            "ContainsTarget": "true"
+          }
+        }
+      },
+      "BusPartPaymentItemType": {
+        "keys": [
+          "CADocumentContainerUUID",
+          "CADocumentContainerSqncNumber"
+        ],
+        "properties": {
+          "CADocumentContainerUUID": {
+            "Name": "CADocumentContainerUUID",
+            "Type": "Edm.Guid",
+            "Nullable": "false"
+          },
+          "CADocumentContainerSqncNumber": {
+            "Name": "CADocumentContainerSqncNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "6"
+          },
+          "CAPaymentDocument": {
+            "Name": "CAPaymentDocument",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CreationDate": {
+            "Name": "CreationDate",
+            "Type": "Edm.Date"
+          },
+          "CreationTime": {
+            "Name": "CreationTime",
+            "Type": "Edm.TimeOfDay",
+            "Nullable": "false"
+          },
+          "CADocContainerDocItemRefType": {
+            "Name": "CADocContainerDocItemRefType",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CADocContainerDocItmRefTypeTxt": {
+            "Name": "CADocContainerDocItmRefTypeTxt",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "60"
+          },
+          "BusinessPartner": {
+            "Name": "BusinessPartner",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "BusinessPartnerFullName": {
+            "Name": "BusinessPartnerFullName",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "81"
+          },
+          "ContractAccount": {
+            "Name": "ContractAccount",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "ContractAccountName": {
+            "Name": "ContractAccountName",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "35"
+          },
+          "CAContract": {
+            "Name": "CAContract",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "20"
+          },
+          "CASubApplication": {
+            "Name": "CASubApplication",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CASubApplicationText": {
+            "Name": "CASubApplicationText",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "250"
+          },
+          "CompanyCode": {
+            "Name": "CompanyCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CompanyCodeName": {
+            "Name": "CompanyCodeName",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "25"
+          },
+          "CAGroupingForPayment": {
+            "Name": "CAGroupingForPayment",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CADocumentContainerInvoiceUUID": {
+            "Name": "CADocumentContainerInvoiceUUID",
+            "Type": "Edm.Guid"
+          },
+          "CADocContainerInvoiceSqncNmbr": {
+            "Name": "CADocContainerInvoiceSqncNmbr",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "6"
+          },
+          "BusinessArea": {
+            "Name": "BusinessArea",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "BusinessAreaName": {
+            "Name": "BusinessAreaName",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "30"
+          },
+          "Segment": {
+            "Name": "Segment",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "SegmentName": {
+            "Name": "SegmentName",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "50"
+          },
+          "CAClearingReason": {
+            "Name": "CAClearingReason",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAClearingReasonName": {
+            "Name": "CAClearingReasonName",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "50"
+          },
+          "DisplayCurrency": {
+            "Name": "DisplayCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "AmountInDisplayCurrency": {
+            "Name": "AmountInDisplayCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "23",
+            "Scale": "variable"
+          }
+        },
+        "navigation": {
+          "Parameters": {
+            "Name": "Parameters",
+            "Type": "com.sap.gateway.srvd_a2x.api_cabuspartpayment.v0001.BusPartPaymentItemParameters",
+            "Nullable": "false"
+          }
+        }
+      },
+      "BusPartPaymentItemParameters": {
+        "keys": [
+          "P_DisplayCurrency"
+        ],
+        "properties": {
+          "P_DisplayCurrency": {
+            "Name": "P_DisplayCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          }
+        },
+        "navigation": {
+          "Set": {
+            "Name": "Set",
+            "Type": "Collection(com.sap.gateway.srvd_a2x.api_cabuspartpayment.v0001.BusPartPaymentItemType)",
+            "Partner": "Parameters",
+            "ContainsTarget": "true"
+          }
+        }
+      },
+      "BusPartPaymentHeaderType": {
+        "keys": [
+          "CADocumentContainerPaymentUUID"
+        ],
+        "properties": {
+          "CADocumentContainerPaymentUUID": {
+            "Name": "CADocumentContainerPaymentUUID",
+            "Type": "Edm.Guid",
+            "Nullable": "false"
+          },
+          "SAP__Messages": {
+            "Name": "SAP__Messages",
+            "Type": "Collection(com.sap.gateway.srvd_a2x.api_cabuspartpayment.v0001.SAP__Message)",
+            "Nullable": "false"
+          }
+        },
+        "navigation": {}
+      }
+    },
+    "entities": {
+      "BusPartPayment": "BusPartPaymentParameters",
+      "BusPartPaymentHeader": "BusPartPaymentHeaderType",
+      "BusPartPaymentItem": "BusPartPaymentItemParameters"
+    },
+    "excluded_actions": [
+      "PayByPaymentCard",
+      "ReleasePaymentByPaymentCard",
+      "ReleasePaymentByBankID",
+      "WithdrawPayment",
+      "ReleasePaymentByPaymentCardID",
+      "PayByPaymentServiceProvider"
+    ],
+    "published_service_root": "/sap/opu/odata4/sap/api_cabuspartpayment/srvd_a2x/sap/api_cabuspartpayment/0001/"
+  },
+  "invoices": {
+    "file": "xmlmetadat/api_cabuspartinvoice.xml",
+    "sha256": "3e2bb96a94852a9602dad856aae02adfda0d0f7c6c658e70c148e2eb4c71994b",
+    "namespace": "com.sap.gateway.srvd_a2x.api_cabuspartinvoice.v0001",
+    "types": {
+      "BusPartInvoiceItemType": {
+        "keys": [
+          "CADocumentContainerUUID",
+          "CADocumentContainerSqncNumber"
+        ],
+        "properties": {
+          "CADocumentContainerUUID": {
+            "Name": "CADocumentContainerUUID",
+            "Type": "Edm.Guid",
+            "Nullable": "false"
+          },
+          "CADocumentContainerSqncNumber": {
+            "Name": "CADocumentContainerSqncNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "6"
+          },
+          "CADocContainerInvoiceItmStatus": {
+            "Name": "CADocContainerInvoiceItmStatus",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CADocContainerInvoiceItmStsTxt": {
+            "Name": "CADocContainerInvoiceItmStsTxt",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "60"
+          },
+          "CADocumentContainerRefType": {
+            "Name": "CADocumentContainerRefType",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CADocumentContainerRefTypeText": {
+            "Name": "CADocumentContainerRefTypeText",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "50"
+          },
+          "CADocumentContainerReference": {
+            "Name": "CADocumentContainerReference",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "50"
+          },
+          "CreationDate": {
+            "Name": "CreationDate",
+            "Type": "Edm.Date"
+          },
+          "CreationTime": {
+            "Name": "CreationTime",
+            "Type": "Edm.TimeOfDay",
+            "Nullable": "false"
+          },
+          "CADocument": {
+            "Name": "CADocument",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CARepetitionItemNumber": {
+            "Name": "CARepetitionItemNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CABPItemNumber": {
+            "Name": "CABPItemNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "BusinessPartner": {
+            "Name": "BusinessPartner",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "BusinessPartnerFullName": {
+            "Name": "BusinessPartnerFullName",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "81"
+          },
+          "ContractAccount": {
+            "Name": "ContractAccount",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "ContractAccountName": {
+            "Name": "ContractAccountName",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "35"
+          },
+          "CAContract": {
+            "Name": "CAContract",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "20"
+          },
+          "CASubApplication": {
+            "Name": "CASubApplication",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CASubApplicationText": {
+            "Name": "CASubApplicationText",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "250"
+          },
+          "CompanyCode": {
+            "Name": "CompanyCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CompanyCodeName": {
+            "Name": "CompanyCodeName",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "25"
+          },
+          "CAReferenceDocument": {
+            "Name": "CAReferenceDocument",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "16"
+          },
+          "CADocumentOriginCode": {
+            "Name": "CADocumentOriginCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CADocumentOriginCodeName": {
+            "Name": "CADocumentOriginCodeName",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "40"
+          },
+          "CADocumentType": {
+            "Name": "CADocumentType",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CADocumentTypeName": {
+            "Name": "CADocumentTypeName",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "20"
+          },
+          "ReferenceDocumentType": {
+            "Name": "ReferenceDocumentType",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "5"
+          },
+          "OriginalReferenceDocument": {
+            "Name": "OriginalReferenceDocument",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "20"
+          },
+          "LogicalSystem": {
+            "Name": "LogicalSystem",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CABPItemText": {
+            "Name": "CABPItemText",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "50"
+          },
+          "BusinessArea": {
+            "Name": "BusinessArea",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "BusinessAreaName": {
+            "Name": "BusinessAreaName",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "30"
+          },
+          "Segment": {
+            "Name": "Segment",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "SegmentName": {
+            "Name": "SegmentName",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "50"
+          },
+          "CACashDiscountRate": {
+            "Name": "CACashDiscountRate",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "5",
+            "Scale": "3"
+          },
+          "CAGroupingForPayment": {
+            "Name": "CAGroupingForPayment",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CAMainTransaction": {
+            "Name": "CAMainTransaction",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CAMainTransactionName": {
+            "Name": "CAMainTransactionName",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "30"
+          },
+          "CASubTransaction": {
+            "Name": "CASubTransaction",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CASubTransactionName": {
+            "Name": "CASubTransactionName",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "30"
+          },
+          "CashDiscountBaseAmtIsNetAmt": {
+            "Name": "CashDiscountBaseAmtIsNetAmt",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CAClearingReason": {
+            "Name": "CAClearingReason",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAClearingReasonName": {
+            "Name": "CAClearingReasonName",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "50"
+          },
+          "DocumentDate": {
+            "Name": "DocumentDate",
+            "Type": "Edm.Date"
+          },
+          "CAPostingDate": {
+            "Name": "CAPostingDate",
+            "Type": "Edm.Date"
+          },
+          "CANetDueDate": {
+            "Name": "CANetDueDate",
+            "Type": "Edm.Date"
+          },
+          "CADeferralDate": {
+            "Name": "CADeferralDate",
+            "Type": "Edm.Date"
+          },
+          "CACashDiscountDueDate": {
+            "Name": "CACashDiscountDueDate",
+            "Type": "Edm.Date"
+          },
+          "CAValueDateForClearing": {
+            "Name": "CAValueDateForClearing",
+            "Type": "Edm.Date"
+          },
+          "CAClearingDate": {
+            "Name": "CAClearingDate",
+            "Type": "Edm.Date"
+          },
+          "ExchangeRateDate": {
+            "Name": "ExchangeRateDate",
+            "Type": "Edm.Date"
+          },
+          "TransactionCurrency": {
+            "Name": "TransactionCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAAmountInTransactionCurrency": {
+            "Name": "CAAmountInTransactionCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAOpenAmountInTransactionCrcy": {
+            "Name": "CAOpenAmountInTransactionCrcy",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "14",
+            "Scale": "variable"
+          },
+          "CACashDiscountAmtInTransCrcy": {
+            "Name": "CACashDiscountAmtInTransCrcy",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAEligibleAmountForCshDiscInTC": {
+            "Name": "CAEligibleAmountForCshDiscInTC",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAReleasedAmtInTransCurrency": {
+            "Name": "CAReleasedAmtInTransCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "DisplayCurrency": {
+            "Name": "DisplayCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "AmountInDisplayCurrency": {
+            "Name": "AmountInDisplayCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "23",
+            "Scale": "variable"
+          },
+          "OpenAmountInDisplayCrcy": {
+            "Name": "OpenAmountInDisplayCrcy",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "23",
+            "Scale": "variable"
+          },
+          "CashDiscountAmountInDspCrcy": {
+            "Name": "CashDiscountAmountInDspCrcy",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "23",
+            "Scale": "variable"
+          },
+          "CAEligibleAmountForCshDiscInDC": {
+            "Name": "CAEligibleAmountForCshDiscInDC",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "23",
+            "Scale": "variable"
+          },
+          "CAReleasedAmtInDisplayCurrency": {
+            "Name": "CAReleasedAmtInDisplayCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "23",
+            "Scale": "variable"
+          },
+          "CAClearingAmountInDisplayCrcy": {
+            "Name": "CAClearingAmountInDisplayCrcy",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "23",
+            "Scale": "variable"
+          }
+        },
+        "navigation": {
+          "Parameters": {
+            "Name": "Parameters",
+            "Type": "com.sap.gateway.srvd_a2x.api_cabuspartinvoice.v0001.BusPartInvoiceItemParameters",
+            "Nullable": "false"
+          }
+        }
+      },
+      "BusPartInvoiceParameters": {
+        "keys": [
+          "P_DisplayCurrency"
+        ],
+        "properties": {
+          "P_DisplayCurrency": {
+            "Name": "P_DisplayCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          }
+        },
+        "navigation": {
+          "Set": {
+            "Name": "Set",
+            "Type": "Collection(com.sap.gateway.srvd_a2x.api_cabuspartinvoice.v0001.BusPartInvoiceType)",
+            "Partner": "Parameters",
+            "ContainsTarget": "true"
+          }
+        }
+      },
+      "BusPartInvoiceCorrespncType": {
+        "keys": [
+          "CADocumentContainerUUID",
+          "CACorrespondenceType",
+          "CACorrespondence",
+          "CADocCtnCorrespncSqncNumber"
+        ],
+        "properties": {
+          "CADocumentContainerUUID": {
+            "Name": "CADocumentContainerUUID",
+            "Type": "Edm.Guid",
+            "Nullable": "false"
+          },
+          "CACorrespondenceType": {
+            "Name": "CACorrespondenceType",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CACorrespondence": {
+            "Name": "CACorrespondence",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "36"
+          },
+          "CADocCtnCorrespncSqncNumber": {
+            "Name": "CADocCtnCorrespncSqncNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "6"
+          },
+          "CorrespondencePrintDate": {
+            "Name": "CorrespondencePrintDate",
+            "Type": "Edm.Date"
+          },
+          "CorrespondenceCreationDate": {
+            "Name": "CorrespondenceCreationDate",
+            "Type": "Edm.Date"
+          },
+          "CorrespondenceCreationTime": {
+            "Name": "CorrespondenceCreationTime",
+            "Type": "Edm.TimeOfDay",
+            "Nullable": "false"
+          },
+          "MimeType": {
+            "Name": "MimeType",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "128"
+          },
+          "CACorrespondenceBinary": {
+            "Name": "CACorrespondenceBinary",
+            "Type": "Edm.Stream"
+          }
+        },
+        "navigation": {}
+      },
+      "BusPartInvoiceItemParameters": {
+        "keys": [
+          "P_DisplayCurrency"
+        ],
+        "properties": {
+          "P_DisplayCurrency": {
+            "Name": "P_DisplayCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          }
+        },
+        "navigation": {
+          "Set": {
+            "Name": "Set",
+            "Type": "Collection(com.sap.gateway.srvd_a2x.api_cabuspartinvoice.v0001.BusPartInvoiceItemType)",
+            "Partner": "Parameters",
+            "ContainsTarget": "true"
+          }
+        }
+      },
+      "BusPartInvoiceType": {
+        "keys": [
+          "CADocumentContainerUUID"
+        ],
+        "properties": {
+          "CADocumentContainerUUID": {
+            "Name": "CADocumentContainerUUID",
+            "Type": "Edm.Guid",
+            "Nullable": "false"
+          },
+          "CADocContainerInvoiceStatus": {
+            "Name": "CADocContainerInvoiceStatus",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CADocContainerInvoiceStatusTxt": {
+            "Name": "CADocContainerInvoiceStatusTxt",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "60"
+          },
+          "CADocumentContainerRefType": {
+            "Name": "CADocumentContainerRefType",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CADocumentContainerRefTypeText": {
+            "Name": "CADocumentContainerRefTypeText",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "50"
+          },
+          "CADocumentContainerReference": {
+            "Name": "CADocumentContainerReference",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "50"
+          },
+          "CreationDate": {
+            "Name": "CreationDate",
+            "Type": "Edm.Date"
+          },
+          "CreationTime": {
+            "Name": "CreationTime",
+            "Type": "Edm.TimeOfDay",
+            "Nullable": "false"
+          },
+          "DisplayCurrency": {
+            "Name": "DisplayCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAInvoiceAmountInDisplayCrcy": {
+            "Name": "CAInvoiceAmountInDisplayCrcy",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "23",
+            "Scale": "variable"
+          },
+          "OpenAmountInDisplayCrcy": {
+            "Name": "OpenAmountInDisplayCrcy",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "23",
+            "Scale": "variable"
+          },
+          "CashDiscountAmountInDspCrcy": {
+            "Name": "CashDiscountAmountInDspCrcy",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "23",
+            "Scale": "variable"
+          },
+          "CAEligibleAmountForCshDiscInDC": {
+            "Name": "CAEligibleAmountForCshDiscInDC",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "23",
+            "Scale": "variable"
+          },
+          "CAReleasedAmtInDisplayCurrency": {
+            "Name": "CAReleasedAmtInDisplayCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "23",
+            "Scale": "variable"
+          },
+          "CAClearingAmountInDisplayCrcy": {
+            "Name": "CAClearingAmountInDisplayCrcy",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "23",
+            "Scale": "variable"
+          }
+        },
+        "navigation": {
+          "Parameters": {
+            "Name": "Parameters",
+            "Type": "com.sap.gateway.srvd_a2x.api_cabuspartinvoice.v0001.BusPartInvoiceParameters",
+            "Nullable": "false"
+          },
+          "_BusPartInvoiceCorrespnc": {
+            "Name": "_BusPartInvoiceCorrespnc",
+            "Type": "Collection(com.sap.gateway.srvd_a2x.api_cabuspartinvoice.v0001.BusPartInvoiceCorrespncType)"
+          }
+        }
+      }
+    },
+    "entities": {
+      "BusPartInvoice": "BusPartInvoiceParameters",
+      "BusPartInvoiceCorrespnc": "BusPartInvoiceCorrespncType",
+      "BusPartInvoiceItem": "BusPartInvoiceItemParameters"
+    },
+    "excluded_actions": [],
+    "published_service_root": "/sap/opu/odata4/sap/api_cabuspartinvoice/srvd_a2x/sap/api_cabuspartinvoice/0001/"
+  },
+  "documents": {
+    "file": "xmlmetadat/api_cadocumentmanage.xml",
+    "sha256": "2218ea685b2db1c52c7957cca3e312df86c18323059a2b7eae8a9b03b7bd9476",
+    "namespace": "com.sap.gateway.srvd_a2x.api_cadocumentmanage.v0001",
+    "types": {
+      "CADocHeader_Type": {
+        "keys": [
+          "CADocumentNumber"
+        ],
+        "properties": {
+          "CADocumentNumber": {
+            "Name": "CADocumentNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CreatedByUser": {
+            "Name": "CreatedByUser",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CreationDate": {
+            "Name": "CreationDate",
+            "Type": "Edm.Date"
+          },
+          "CreationTime": {
+            "Name": "CreationTime",
+            "Type": "Edm.TimeOfDay",
+            "Nullable": "false"
+          },
+          "CATaxCompanyCode": {
+            "Name": "CATaxCompanyCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CAStorageLocationOfTaxSuplmnt": {
+            "Name": "CAStorageLocationOfTaxSuplmnt",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CATaxCodeWasExchanged": {
+            "Name": "CATaxCodeWasExchanged",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "TaxReportingDate": {
+            "Name": "TaxReportingDate",
+            "Type": "Edm.Date"
+          },
+          "CAReconciliationKey": {
+            "Name": "CAReconciliationKey",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CASeparateDocIsCreatedInGL": {
+            "Name": "CASeparateDocIsCreatedInGL",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CARequestedPeriodForGLTransfer": {
+            "Name": "CARequestedPeriodForGLTransfer",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAApplicationArea": {
+            "Name": "CAApplicationArea",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CADocumentType": {
+            "Name": "CADocumentType",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CADocumentOriginCode": {
+            "Name": "CADocumentOriginCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "TransactionCurrency": {
+            "Name": "TransactionCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "DocumentDate": {
+            "Name": "DocumentDate",
+            "Type": "Edm.Date"
+          },
+          "CAPostingDate": {
+            "Name": "CAPostingDate",
+            "Type": "Edm.Date"
+          },
+          "ExchangeRateDate": {
+            "Name": "ExchangeRateDate",
+            "Type": "Edm.Date"
+          },
+          "CAReferenceDocument": {
+            "Name": "CAReferenceDocument",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "16"
+          },
+          "CAReturnReason": {
+            "Name": "CAReturnReason",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAPostingReason": {
+            "Name": "CAPostingReason",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "ReferenceDocumentType": {
+            "Name": "ReferenceDocumentType",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "5"
+          },
+          "OriginalReferenceDocument": {
+            "Name": "OriginalReferenceDocument",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "20"
+          },
+          "CAReversedDocumentNumber": {
+            "Name": "CAReversedDocumentNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CAClearingInformation": {
+            "Name": "CAClearingInformation",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAReversalDocumentNumber": {
+            "Name": "CAReversalDocumentNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CADocumentSupplements": {
+            "Name": "CADocumentSupplements",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "LogicalSystem": {
+            "Name": "LogicalSystem",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CAWorkflowCheckReason": {
+            "Name": "CAWorkflowCheckReason",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAWorkflowCheckProcess": {
+            "Name": "CAWorkflowCheckProcess",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CADocumentTransactionClass": {
+            "Name": "CADocumentTransactionClass",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CADocContainsCashFlowItems": {
+            "Name": "CADocContainsCashFlowItems",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CADocumentClass": {
+            "Name": "CADocumentClass",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CADocumentVersion": {
+            "Name": "CADocumentVersion",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "IsIndividualPosting": {
+            "Name": "IsIndividualPosting",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CADocumentIsAged": {
+            "Name": "CADocumentIsAged",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "SAP__Messages": {
+            "Name": "SAP__Messages",
+            "Type": "Collection(com.sap.gateway.srvd_a2x.api_cadocumentmanage.v0001.SAP__Message)",
+            "Nullable": "false"
+          }
+        },
+        "navigation": {
+          "_BPItem": {
+            "Name": "_BPItem",
+            "Type": "Collection(com.sap.gateway.srvd_a2x.api_cadocumentmanage.v0001.CADocBPItem_Type)",
+            "Partner": "_DocHeader"
+          },
+          "_GLItem": {
+            "Name": "_GLItem",
+            "Type": "Collection(com.sap.gateway.srvd_a2x.api_cadocumentmanage.v0001.CADocGLItem_Type)",
+            "Partner": "_DocHeader"
+          }
+        }
+      },
+      "CADocBPItemLogical_Type": {
+        "keys": [
+          "CADocumentNumber",
+          "CARepetitionItemNumber",
+          "CABPItemNumber",
+          "CASubItemNumber"
+        ],
+        "properties": {
+          "CADocumentNumber": {
+            "Name": "CADocumentNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CARepetitionItemNumber": {
+            "Name": "CARepetitionItemNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CABPItemNumber": {
+            "Name": "CABPItemNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CASubItemNumber": {
+            "Name": "CASubItemNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CompanyCode": {
+            "Name": "CompanyCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "BusinessArea": {
+            "Name": "BusinessArea",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "BusinessPlace": {
+            "Name": "BusinessPlace",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "Segment": {
+            "Name": "Segment",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "ProfitCenter": {
+            "Name": "ProfitCenter",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "Division": {
+            "Name": "Division",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "PersonnelNumber": {
+            "Name": "PersonnelNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "8"
+          },
+          "PartnerCompany": {
+            "Name": "PartnerCompany",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "6"
+          },
+          "BusinessPartner": {
+            "Name": "BusinessPartner",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CAContract": {
+            "Name": "CAContract",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "20"
+          },
+          "CAProviderContractItemNumber": {
+            "Name": "CAProviderContractItemNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "6"
+          },
+          "CAAdditionalContract": {
+            "Name": "CAAdditionalContract",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "20"
+          },
+          "ContractAccount": {
+            "Name": "ContractAccount",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CASubApplication": {
+            "Name": "CASubApplication",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "AltvContractAcctForCollvBills": {
+            "Name": "AltvContractAcctForCollvBills",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CAReconciliationAccount": {
+            "Name": "CAReconciliationAccount",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CAApplicationArea": {
+            "Name": "CAApplicationArea",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAMainTransaction": {
+            "Name": "CAMainTransaction",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CASubTransaction": {
+            "Name": "CASubTransaction",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CAAccountDeterminationCode": {
+            "Name": "CAAccountDeterminationCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CADoubtfulOrValueAdjmtCode": {
+            "Name": "CADoubtfulOrValueAdjmtCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAAccountAssignmentCategory": {
+            "Name": "CAAccountAssignmentCategory",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAAccountAssignment": {
+            "Name": "CAAccountAssignment",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "50"
+          },
+          "CADocumentType": {
+            "Name": "CADocumentType",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAIsDownPaymentRequest": {
+            "Name": "CAIsDownPaymentRequest",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CAItemIsOnlyForSettlement": {
+            "Name": "CAItemIsOnlyForSettlement",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAStatisticalItemCode": {
+            "Name": "CAStatisticalItemCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CABPItemText": {
+            "Name": "CABPItemText",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "50"
+          },
+          "CANumberOfRepetitionItems": {
+            "Name": "CANumberOfRepetitionItems",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CARepetitionGroup": {
+            "Name": "CARepetitionGroup",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAStartDateOfBillingPeriod": {
+            "Name": "CAStartDateOfBillingPeriod",
+            "Type": "Edm.Date"
+          },
+          "CAEndDateOfBillingPeriod": {
+            "Name": "CAEndDateOfBillingPeriod",
+            "Type": "Edm.Date"
+          },
+          "CAGroupingCodeForBPItems": {
+            "Name": "CAGroupingCodeForBPItems",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAPeriodCode": {
+            "Name": "CAPeriodCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CAChangeIsForbidden": {
+            "Name": "CAChangeIsForbidden",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CAInterestCode": {
+            "Name": "CAInterestCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CARoundingItemCode": {
+            "Name": "CARoundingItemCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAReceivingCountry": {
+            "Name": "CAReceivingCountry",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAInternalPostingReasonCode": {
+            "Name": "CAInternalPostingReasonCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAWorkflowCheckReason": {
+            "Name": "CAWorkflowCheckReason",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAWorkflowCheckProcess": {
+            "Name": "CAWorkflowCheckProcess",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CANegativePostingControlCode": {
+            "Name": "CANegativePostingControlCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAPartnerSettlementStatus": {
+            "Name": "CAPartnerSettlementStatus",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAIsPartOfJointLiability": {
+            "Name": "CAIsPartOfJointLiability",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CADocumentOriginCode": {
+            "Name": "CADocumentOriginCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CASubstituteDocumentNumber": {
+            "Name": "CASubstituteDocumentNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CASubstituteDocumentCategory": {
+            "Name": "CASubstituteDocumentCategory",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAStatisticalCodeOfOriginItem": {
+            "Name": "CAStatisticalCodeOfOriginItem",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CADocumentNumberOfOriginItem": {
+            "Name": "CADocumentNumberOfOriginItem",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CAReferenceDocument": {
+            "Name": "CAReferenceDocument",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "16"
+          },
+          "DocumentDate": {
+            "Name": "DocumentDate",
+            "Type": "Edm.Date"
+          },
+          "CAPostingDate": {
+            "Name": "CAPostingDate",
+            "Type": "Edm.Date"
+          },
+          "CANetDueDate": {
+            "Name": "CANetDueDate",
+            "Type": "Edm.Date"
+          },
+          "CADeferralDate": {
+            "Name": "CADeferralDate",
+            "Type": "Edm.Date"
+          },
+          "TransactionCurrency": {
+            "Name": "TransactionCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CompanyCodeCurrency": {
+            "Name": "CompanyCodeCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "AdditionalCurrency1": {
+            "Name": "AdditionalCurrency1",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "AdditionalCurrency2": {
+            "Name": "AdditionalCurrency2",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAExchangeRate": {
+            "Name": "CAExchangeRate",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "9",
+            "Scale": "5"
+          },
+          "ExchRateIsIndirectQuotation": {
+            "Name": "ExchRateIsIndirectQuotation",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CAAmountInLocalCurrency": {
+            "Name": "CAAmountInLocalCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAAmountInTransactionCurrency": {
+            "Name": "CAAmountInTransactionCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAAmountInSecondCurrency": {
+            "Name": "CAAmountInSecondCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAAmountInThirdCurrency": {
+            "Name": "CAAmountInThirdCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CACashDiscountDueDate": {
+            "Name": "CACashDiscountDueDate",
+            "Type": "Edm.Date"
+          },
+          "CACashDiscountRate": {
+            "Name": "CACashDiscountRate",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "5",
+            "Scale": "3"
+          },
+          "CAEligibleAmountForCshDiscount": {
+            "Name": "CAEligibleAmountForCshDiscount",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CACashDiscAmountInClearingCrcy": {
+            "Name": "CACashDiscAmountInClearingCrcy",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "TaxCode": {
+            "Name": "TaxCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CASupplementaryTaxCode": {
+            "Name": "CASupplementaryTaxCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CATaxAmountInLocalCurrency": {
+            "Name": "CATaxAmountInLocalCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CATaxAmountInTransCurrency": {
+            "Name": "CATaxAmountInTransCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CATaxAmountInSecondCurrency": {
+            "Name": "CATaxAmountInSecondCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CATaxAmountInThirdCurrency": {
+            "Name": "CATaxAmountInThirdCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CADownPaymentTaxAccount": {
+            "Name": "CADownPaymentTaxAccount",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CADownPaymentOffsetTaxAccount": {
+            "Name": "CADownPaymentOffsetTaxAccount",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "TaxJurisdiction": {
+            "Name": "TaxJurisdiction",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "15"
+          },
+          "CATaxDate": {
+            "Name": "CATaxDate",
+            "Type": "Edm.Date"
+          },
+          "WithholdingTaxCode": {
+            "Name": "WithholdingTaxCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAWithholdingTaxSupplement": {
+            "Name": "CAWithholdingTaxSupplement",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAWithholdingTaxCategory": {
+            "Name": "CAWithholdingTaxCategory",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CABaseAmountForWithholdingTax": {
+            "Name": "CABaseAmountForWithholdingTax",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAWithholdingTaxAmount": {
+            "Name": "CAWithholdingTaxAmount",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAWithholdingTaxPercentage": {
+            "Name": "CAWithholdingTaxPercentage",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "7"
+          },
+          "WithholdingTaxCertificate": {
+            "Name": "WithholdingTaxCertificate",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CAOtherTaxCode": {
+            "Name": "CAOtherTaxCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAGroupingCodeForTaxItems": {
+            "Name": "CAGroupingCodeForTaxItems",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "6"
+          },
+          "CATaxPortionInLocalCurrency": {
+            "Name": "CATaxPortionInLocalCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CATaxPortionInTransCurrency": {
+            "Name": "CATaxPortionInTransCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CATaxIsCalculatedExternally": {
+            "Name": "CATaxIsCalculatedExternally",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CAPaymentMethod": {
+            "Name": "CAPaymentMethod",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAPaymentCompanyCode": {
+            "Name": "CAPaymentCompanyCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CAGroupingForPayment": {
+            "Name": "CAGroupingForPayment",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CAPaymentSpecificationCategory": {
+            "Name": "CAPaymentSpecificationCategory",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAClearingStatus": {
+            "Name": "CAClearingStatus",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAClearingDate": {
+            "Name": "CAClearingDate",
+            "Type": "Edm.Date"
+          },
+          "CAClearingDocumentNumber": {
+            "Name": "CAClearingDocumentNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CAPostingDateOfClearingDoc": {
+            "Name": "CAPostingDateOfClearingDoc",
+            "Type": "Edm.Date"
+          },
+          "CAClearingReason": {
+            "Name": "CAClearingReason",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAClearingCurrency": {
+            "Name": "CAClearingCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAClearingAmountInClearingCrcy": {
+            "Name": "CAClearingAmountInClearingCrcy",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CATaxAmountInClearingCrcy": {
+            "Name": "CATaxAmountInClearingCrcy",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAValueDateForClearing": {
+            "Name": "CAValueDateForClearing",
+            "Type": "Edm.Date"
+          },
+          "CAClearingRestrictionCode": {
+            "Name": "CAClearingRestrictionCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAClearingPostingIsReset": {
+            "Name": "CAClearingPostingIsReset",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CAItemIsWithdrawn": {
+            "Name": "CAItemIsWithdrawn",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CAItemIsExcludedFromDunning": {
+            "Name": "CAItemIsExcludedFromDunning",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CADunningProcedure": {
+            "Name": "CADunningProcedure",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAGrpgCodeForTransfToCollAgcy": {
+            "Name": "CAGrpgCodeForTransfToCollAgcy",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAIsIncludedInCollectionCase": {
+            "Name": "CAIsIncludedInCollectionCase",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CashPlanningGroup": {
+            "Name": "CashPlanningGroup",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "PlanningLevel": {
+            "Name": "PlanningLevel",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAAdditionalDaysForCashMgmt": {
+            "Name": "CAAdditionalDaysForCashMgmt",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "PlannedAmtInTransactionCrcy": {
+            "Name": "PlannedAmtInTransactionCrcy",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "23",
+            "Scale": "variable"
+          },
+          "CAAltvBPForPayment": {
+            "Name": "CAAltvBPForPayment",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CABankOfAltvBPForPayment": {
+            "Name": "CABankOfAltvBPForPayment",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CAAddressOfAltvBPForPayment": {
+            "Name": "CAAddressOfAltvBPForPayment",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CACardOfAltvBPForPayment": {
+            "Name": "CACardOfAltvBPForPayment",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "6"
+          },
+          "CAGLPostingCurrency": {
+            "Name": "CAGLPostingCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAGLPostingAmount": {
+            "Name": "CAGLPostingAmount",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAGLPostingTaxAmount": {
+            "Name": "CAGLPostingTaxAmount",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAIsSeparateLineItemInGL": {
+            "Name": "CAIsSeparateLineItemInGL",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CAIsCashFlowItem": {
+            "Name": "CAIsCashFlowItem",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CACashFlowAccount": {
+            "Name": "CACashFlowAccount",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CACashFlowCompanyCode": {
+            "Name": "CACashFlowCompanyCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CAPaymentPreNotificationCode": {
+            "Name": "CAPaymentPreNotificationCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CASEPAPreNotificationNumber": {
+            "Name": "CASEPAPreNotificationNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "16"
+          },
+          "CASEPAPreNotifOriginCode": {
+            "Name": "CASEPAPreNotifOriginCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CASEPAPreNotifExecutionDate": {
+            "Name": "CASEPAPreNotifExecutionDate",
+            "Type": "Edm.Date"
+          },
+          "CASEPAPreNotificationRqmtCode": {
+            "Name": "CASEPAPreNotificationRqmtCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CARevenueDistrFinalRecipient": {
+            "Name": "CARevenueDistrFinalRecipient",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CARevenueDistrCurrentStatus": {
+            "Name": "CARevenueDistrCurrentStatus",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CARevenueDistrLastStatus": {
+            "Name": "CARevenueDistrLastStatus",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CACurrentFactoringStatusOfRbl": {
+            "Name": "CACurrentFactoringStatusOfRbl",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAFactoringCheckStsForClrgInfo": {
+            "Name": "CAFactoringCheckStsForClrgInfo",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "SEPAMandateCAInternalID": {
+            "Name": "SEPAMandateCAInternalID",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "6"
+          }
+        },
+        "navigation": {
+          "_DocHeader": {
+            "Name": "_DocHeader",
+            "Type": "com.sap.gateway.srvd_a2x.api_cadocumentmanage.v0001.CADocHeader_Type",
+            "Nullable": "false"
+          }
+        }
+      },
+      "CADocGLItem_Type": {
+        "keys": [
+          "CADocumentNumber",
+          "CAGLItemNumber"
+        ],
+        "properties": {
+          "CADocumentNumber": {
+            "Name": "CADocumentNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CAGLItemNumber": {
+            "Name": "CAGLItemNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CompanyCode": {
+            "Name": "CompanyCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "BusinessArea": {
+            "Name": "BusinessArea",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "BusinessPlace": {
+            "Name": "BusinessPlace",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "Segment": {
+            "Name": "Segment",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "ProfitCenter": {
+            "Name": "ProfitCenter",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "PartnerCompany": {
+            "Name": "PartnerCompany",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "6"
+          },
+          "GLAccount": {
+            "Name": "GLAccount",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "ValueDate": {
+            "Name": "ValueDate",
+            "Type": "Edm.Date"
+          },
+          "CAExchangeRate": {
+            "Name": "CAExchangeRate",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "9",
+            "Scale": "5"
+          },
+          "ExchRateIsIndirectQuotation": {
+            "Name": "ExchRateIsIndirectQuotation",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "TransactionCurrency": {
+            "Name": "TransactionCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "Currency": {
+            "Name": "Currency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAAmountInLocalCurrency": {
+            "Name": "CAAmountInLocalCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAAmountInTransactionCurrency": {
+            "Name": "CAAmountInTransactionCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAAmountInSecondCurrency": {
+            "Name": "CAAmountInSecondCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAAmountInThirdCurrency": {
+            "Name": "CAAmountInThirdCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAAccountAssignmentCategory": {
+            "Name": "CAAccountAssignmentCategory",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAAccountAssignment": {
+            "Name": "CAAccountAssignment",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "50"
+          },
+          "CostCenter": {
+            "Name": "CostCenter",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "SalesOrder": {
+            "Name": "SalesOrder",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "SalesOrderItem": {
+            "Name": "SalesOrderItem",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "6"
+          },
+          "CAReconciliationKey": {
+            "Name": "CAReconciliationKey",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CAInternalPostingReasonCode": {
+            "Name": "CAInternalPostingReasonCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CANegativePostingControlCode": {
+            "Name": "CANegativePostingControlCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAGLPostingCurrency": {
+            "Name": "CAGLPostingCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "LedgerGroup": {
+            "Name": "LedgerGroup",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "ProfitabilitySegment_2": {
+            "Name": "ProfitabilitySegment_2",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "ProfitabilitySegmentChanges": {
+            "Name": "ProfitabilitySegmentChanges",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "PlanningLevel": {
+            "Name": "PlanningLevel",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CARepetitionGroup": {
+            "Name": "CARepetitionGroup",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CATransactionKeyAccountDetn": {
+            "Name": "CATransactionKeyAccountDetn",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "ConditionType": {
+            "Name": "ConditionType",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CAIsSeparateLineItemInGL": {
+            "Name": "CAIsSeparateLineItemInGL",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "BaseUnit": {
+            "Name": "BaseUnit",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "TaxCode": {
+            "Name": "TaxCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CASupplementaryTaxCode": {
+            "Name": "CASupplementaryTaxCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAWithholdingTaxSupplement": {
+            "Name": "CAWithholdingTaxSupplement",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAOtherTaxCode": {
+            "Name": "CAOtherTaxCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAGroupingCodeForTaxItems": {
+            "Name": "CAGroupingCodeForTaxItems",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "6"
+          },
+          "TaxJurisdiction": {
+            "Name": "TaxJurisdiction",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "15"
+          },
+          "CAEnteredTaxJurisdictionCode": {
+            "Name": "CAEnteredTaxJurisdictionCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "15"
+          },
+          "CATaxJurisdictionLevelCounter": {
+            "Name": "CATaxJurisdictionLevelCounter",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CATaxExceptionID": {
+            "Name": "CATaxExceptionID",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "16"
+          },
+          "CATaxDate": {
+            "Name": "CATaxDate",
+            "Type": "Edm.Date"
+          },
+          "CATaxBaseAmountInLocalCurrency": {
+            "Name": "CATaxBaseAmountInLocalCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CATaxBaseAmount": {
+            "Name": "CATaxBaseAmount",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CANonDeductibleTxAmtInDocCrcy": {
+            "Name": "CANonDeductibleTxAmtInDocCrcy",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CANonDeductibleTxAmtInLoclCrcy": {
+            "Name": "CANonDeductibleTxAmtInLoclCrcy",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAContainsNonDeductibleInptTax": {
+            "Name": "CAContainsNonDeductibleInptTax",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CATaxRate": {
+            "Name": "CATaxRate",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "7"
+          },
+          "GrossIncomeTaxActivityCode": {
+            "Name": "GrossIncomeTaxActivityCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "EmploymentTaxDistributionType": {
+            "Name": "EmploymentTaxDistributionType",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CATaxPortionInLocalCurrency": {
+            "Name": "CATaxPortionInLocalCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CATaxPortionInTransCurrency": {
+            "Name": "CATaxPortionInTransCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CATaxIsCalculatedExternally": {
+            "Name": "CATaxIsCalculatedExternally",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CAAltvExchangeRateSetCode": {
+            "Name": "CAAltvExchangeRateSetCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAIsCashFlowItem": {
+            "Name": "CAIsCashFlowItem",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CACashFlowAccount": {
+            "Name": "CACashFlowAccount",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CACashFlowCompanyCode": {
+            "Name": "CACashFlowCompanyCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "HouseBank": {
+            "Name": "HouseBank",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "5"
+          },
+          "HouseBankAccount": {
+            "Name": "HouseBankAccount",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "5"
+          },
+          "QuantitySignCode": {
+            "Name": "QuantitySignCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "BankStatementShortID": {
+            "Name": "BankStatementShortID",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "8"
+          },
+          "BankStatementItem": {
+            "Name": "BankStatementItem",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "5"
+          },
+          "CashManagementLinkType": {
+            "Name": "CashManagementLinkType",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CashManagementLink": {
+            "Name": "CashManagementLink",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "32"
+          },
+          "CAItmIsCreatedByPostgInterface": {
+            "Name": "CAItmIsCreatedByPostgInterface",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CAStatusOfEuroConversion": {
+            "Name": "CAStatusOfEuroConversion",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAProfitAnalysisUpdtIsDirect": {
+            "Name": "CAProfitAnalysisUpdtIsDirect",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CAInvcgGroupingKey": {
+            "Name": "CAInvcgGroupingKey",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CACtrlFieldForAcctAssgmtDistr": {
+            "Name": "CACtrlFieldForAcctAssgmtDistr",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAUpdateMethodForFundsMgmt": {
+            "Name": "CAUpdateMethodForFundsMgmt",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "OriginalFinancialMgmtArea": {
+            "Name": "OriginalFinancialMgmtArea",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "OriglYearForFinMgmtAcctAssgmt": {
+            "Name": "OriglYearForFinMgmtAcctAssgmt",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "EarmarkedFundsDocument": {
+            "Name": "EarmarkedFundsDocument",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          }
+        },
+        "navigation": {
+          "_DocHeader": {
+            "Name": "_DocHeader",
+            "Type": "com.sap.gateway.srvd_a2x.api_cadocumentmanage.v0001.CADocHeader_Type",
+            "Nullable": "false",
+            "Partner": "_GLItem"
+          }
+        }
+      },
+      "CADocBPItem_Type": {
+        "keys": [
+          "CADocumentNumber",
+          "CARepetitionItemNumber",
+          "CABPItemNumber",
+          "CASubItemNumber"
+        ],
+        "properties": {
+          "CADocumentNumber": {
+            "Name": "CADocumentNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CARepetitionItemNumber": {
+            "Name": "CARepetitionItemNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CABPItemNumber": {
+            "Name": "CABPItemNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CASubItemNumber": {
+            "Name": "CASubItemNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CompanyCode": {
+            "Name": "CompanyCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "BusinessArea": {
+            "Name": "BusinessArea",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "BusinessPlace": {
+            "Name": "BusinessPlace",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "Segment": {
+            "Name": "Segment",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "ProfitCenter": {
+            "Name": "ProfitCenter",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "Division": {
+            "Name": "Division",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "PersonnelNumber": {
+            "Name": "PersonnelNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "8"
+          },
+          "PartnerCompany": {
+            "Name": "PartnerCompany",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "6"
+          },
+          "BusinessPartner": {
+            "Name": "BusinessPartner",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CAContract": {
+            "Name": "CAContract",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "20"
+          },
+          "CAProviderContractItemNumber": {
+            "Name": "CAProviderContractItemNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "6"
+          },
+          "CAAdditionalContract": {
+            "Name": "CAAdditionalContract",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "20"
+          },
+          "ContractAccount": {
+            "Name": "ContractAccount",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CASubApplication": {
+            "Name": "CASubApplication",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "AltvContractAcctForCollvBills": {
+            "Name": "AltvContractAcctForCollvBills",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CAReconciliationAccount": {
+            "Name": "CAReconciliationAccount",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CAApplicationArea": {
+            "Name": "CAApplicationArea",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAMainTransaction": {
+            "Name": "CAMainTransaction",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CASubTransaction": {
+            "Name": "CASubTransaction",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CAAccountDeterminationCode": {
+            "Name": "CAAccountDeterminationCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CADoubtfulOrValueAdjmtCode": {
+            "Name": "CADoubtfulOrValueAdjmtCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAAccountAssignmentCategory": {
+            "Name": "CAAccountAssignmentCategory",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAAccountAssignment": {
+            "Name": "CAAccountAssignment",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "50"
+          },
+          "CADocumentType": {
+            "Name": "CADocumentType",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAIsDownPaymentRequest": {
+            "Name": "CAIsDownPaymentRequest",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CAItemIsOnlyForSettlement": {
+            "Name": "CAItemIsOnlyForSettlement",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAStatisticalItemCode": {
+            "Name": "CAStatisticalItemCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CABPItemText": {
+            "Name": "CABPItemText",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "50"
+          },
+          "CANumberOfRepetitionItems": {
+            "Name": "CANumberOfRepetitionItems",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CARepetitionGroup": {
+            "Name": "CARepetitionGroup",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAStartDateOfBillingPeriod": {
+            "Name": "CAStartDateOfBillingPeriod",
+            "Type": "Edm.Date"
+          },
+          "CAEndDateOfBillingPeriod": {
+            "Name": "CAEndDateOfBillingPeriod",
+            "Type": "Edm.Date"
+          },
+          "CAGroupingCodeForBPItems": {
+            "Name": "CAGroupingCodeForBPItems",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAPeriodCode": {
+            "Name": "CAPeriodCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CAChangeIsForbidden": {
+            "Name": "CAChangeIsForbidden",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CAInterestCode": {
+            "Name": "CAInterestCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CARoundingItemCode": {
+            "Name": "CARoundingItemCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAReceivingCountry": {
+            "Name": "CAReceivingCountry",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAInternalPostingReasonCode": {
+            "Name": "CAInternalPostingReasonCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAWorkflowCheckReason": {
+            "Name": "CAWorkflowCheckReason",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAWorkflowCheckProcess": {
+            "Name": "CAWorkflowCheckProcess",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CANegativePostingControlCode": {
+            "Name": "CANegativePostingControlCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAPartnerSettlementStatus": {
+            "Name": "CAPartnerSettlementStatus",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAIsPartOfJointLiability": {
+            "Name": "CAIsPartOfJointLiability",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CADocumentOriginCode": {
+            "Name": "CADocumentOriginCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CASubstituteDocumentNumber": {
+            "Name": "CASubstituteDocumentNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CASubstituteDocumentCategory": {
+            "Name": "CASubstituteDocumentCategory",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAStatisticalCodeOfOriginItem": {
+            "Name": "CAStatisticalCodeOfOriginItem",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CADocumentNumberOfOriginItem": {
+            "Name": "CADocumentNumberOfOriginItem",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CAReferenceDocument": {
+            "Name": "CAReferenceDocument",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "16"
+          },
+          "DocumentDate": {
+            "Name": "DocumentDate",
+            "Type": "Edm.Date"
+          },
+          "CAPostingDate": {
+            "Name": "CAPostingDate",
+            "Type": "Edm.Date"
+          },
+          "CANetDueDate": {
+            "Name": "CANetDueDate",
+            "Type": "Edm.Date"
+          },
+          "CADeferralDate": {
+            "Name": "CADeferralDate",
+            "Type": "Edm.Date"
+          },
+          "TransactionCurrency": {
+            "Name": "TransactionCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CompanyCodeCurrency": {
+            "Name": "CompanyCodeCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "AdditionalCurrency1": {
+            "Name": "AdditionalCurrency1",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "AdditionalCurrency2": {
+            "Name": "AdditionalCurrency2",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAExchangeRate": {
+            "Name": "CAExchangeRate",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "9",
+            "Scale": "5"
+          },
+          "ExchRateIsIndirectQuotation": {
+            "Name": "ExchRateIsIndirectQuotation",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CAAmountInLocalCurrency": {
+            "Name": "CAAmountInLocalCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAAmountInTransactionCurrency": {
+            "Name": "CAAmountInTransactionCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAAmountInSecondCurrency": {
+            "Name": "CAAmountInSecondCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAAmountInThirdCurrency": {
+            "Name": "CAAmountInThirdCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CACashDiscountDueDate": {
+            "Name": "CACashDiscountDueDate",
+            "Type": "Edm.Date"
+          },
+          "CACashDiscountRate": {
+            "Name": "CACashDiscountRate",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "5",
+            "Scale": "3"
+          },
+          "CAEligibleAmountForCshDiscount": {
+            "Name": "CAEligibleAmountForCshDiscount",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CACashDiscAmountInClearingCrcy": {
+            "Name": "CACashDiscAmountInClearingCrcy",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "TaxCode": {
+            "Name": "TaxCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CASupplementaryTaxCode": {
+            "Name": "CASupplementaryTaxCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CATaxAmountInLocalCurrency": {
+            "Name": "CATaxAmountInLocalCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CATaxAmountInTransCurrency": {
+            "Name": "CATaxAmountInTransCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CATaxAmountInSecondCurrency": {
+            "Name": "CATaxAmountInSecondCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CATaxAmountInThirdCurrency": {
+            "Name": "CATaxAmountInThirdCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CADownPaymentTaxAccount": {
+            "Name": "CADownPaymentTaxAccount",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CADownPaymentOffsetTaxAccount": {
+            "Name": "CADownPaymentOffsetTaxAccount",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "TaxJurisdiction": {
+            "Name": "TaxJurisdiction",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "15"
+          },
+          "CATaxDate": {
+            "Name": "CATaxDate",
+            "Type": "Edm.Date"
+          },
+          "WithholdingTaxCode": {
+            "Name": "WithholdingTaxCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAWithholdingTaxSupplement": {
+            "Name": "CAWithholdingTaxSupplement",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAWithholdingTaxCategory": {
+            "Name": "CAWithholdingTaxCategory",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CABaseAmountForWithholdingTax": {
+            "Name": "CABaseAmountForWithholdingTax",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAWithholdingTaxAmount": {
+            "Name": "CAWithholdingTaxAmount",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAWithholdingTaxPercentage": {
+            "Name": "CAWithholdingTaxPercentage",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "7"
+          },
+          "WithholdingTaxCertificate": {
+            "Name": "WithholdingTaxCertificate",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CAOtherTaxCode": {
+            "Name": "CAOtherTaxCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAGroupingCodeForTaxItems": {
+            "Name": "CAGroupingCodeForTaxItems",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "6"
+          },
+          "CATaxPortionInLocalCurrency": {
+            "Name": "CATaxPortionInLocalCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CATaxPortionInTransCurrency": {
+            "Name": "CATaxPortionInTransCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CATaxIsCalculatedExternally": {
+            "Name": "CATaxIsCalculatedExternally",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CAPaymentMethod": {
+            "Name": "CAPaymentMethod",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAPaymentCompanyCode": {
+            "Name": "CAPaymentCompanyCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CAGroupingForPayment": {
+            "Name": "CAGroupingForPayment",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CAPaymentSpecificationCategory": {
+            "Name": "CAPaymentSpecificationCategory",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAClearingStatus": {
+            "Name": "CAClearingStatus",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAClearingDate": {
+            "Name": "CAClearingDate",
+            "Type": "Edm.Date"
+          },
+          "CAClearingDocumentNumber": {
+            "Name": "CAClearingDocumentNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CAPostingDateOfClearingDoc": {
+            "Name": "CAPostingDateOfClearingDoc",
+            "Type": "Edm.Date"
+          },
+          "CAClearingReason": {
+            "Name": "CAClearingReason",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAClearingCurrency": {
+            "Name": "CAClearingCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAClearingAmountInClearingCrcy": {
+            "Name": "CAClearingAmountInClearingCrcy",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CATaxAmountInClearingCrcy": {
+            "Name": "CATaxAmountInClearingCrcy",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAValueDateForClearing": {
+            "Name": "CAValueDateForClearing",
+            "Type": "Edm.Date"
+          },
+          "CAClearingRestrictionCode": {
+            "Name": "CAClearingRestrictionCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAClearingPostingIsReset": {
+            "Name": "CAClearingPostingIsReset",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CAItemIsWithdrawn": {
+            "Name": "CAItemIsWithdrawn",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CAItemIsExcludedFromDunning": {
+            "Name": "CAItemIsExcludedFromDunning",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CADunningProcedure": {
+            "Name": "CADunningProcedure",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAGrpgCodeForTransfToCollAgcy": {
+            "Name": "CAGrpgCodeForTransfToCollAgcy",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAIsIncludedInCollectionCase": {
+            "Name": "CAIsIncludedInCollectionCase",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CashPlanningGroup": {
+            "Name": "CashPlanningGroup",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "PlanningLevel": {
+            "Name": "PlanningLevel",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAAdditionalDaysForCashMgmt": {
+            "Name": "CAAdditionalDaysForCashMgmt",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "PlannedAmtInTransactionCrcy": {
+            "Name": "PlannedAmtInTransactionCrcy",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "23",
+            "Scale": "variable"
+          },
+          "CAAltvBPForPayment": {
+            "Name": "CAAltvBPForPayment",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CABankOfAltvBPForPayment": {
+            "Name": "CABankOfAltvBPForPayment",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CAAddressOfAltvBPForPayment": {
+            "Name": "CAAddressOfAltvBPForPayment",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CACardOfAltvBPForPayment": {
+            "Name": "CACardOfAltvBPForPayment",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "6"
+          },
+          "CAGLPostingCurrency": {
+            "Name": "CAGLPostingCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAGLPostingAmount": {
+            "Name": "CAGLPostingAmount",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAGLPostingTaxAmount": {
+            "Name": "CAGLPostingTaxAmount",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAIsSeparateLineItemInGL": {
+            "Name": "CAIsSeparateLineItemInGL",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CAIsCashFlowItem": {
+            "Name": "CAIsCashFlowItem",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CACashFlowAccount": {
+            "Name": "CACashFlowAccount",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CACashFlowCompanyCode": {
+            "Name": "CACashFlowCompanyCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CAPaymentPreNotificationCode": {
+            "Name": "CAPaymentPreNotificationCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CASEPAPreNotificationNumber": {
+            "Name": "CASEPAPreNotificationNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "16"
+          },
+          "CASEPAPreNotifOriginCode": {
+            "Name": "CASEPAPreNotifOriginCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CASEPAPreNotifExecutionDate": {
+            "Name": "CASEPAPreNotifExecutionDate",
+            "Type": "Edm.Date"
+          },
+          "CASEPAPreNotificationRqmtCode": {
+            "Name": "CASEPAPreNotificationRqmtCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CARevenueDistrFinalRecipient": {
+            "Name": "CARevenueDistrFinalRecipient",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CARevenueDistrCurrentStatus": {
+            "Name": "CARevenueDistrCurrentStatus",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CARevenueDistrLastStatus": {
+            "Name": "CARevenueDistrLastStatus",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CACurrentFactoringStatusOfRbl": {
+            "Name": "CACurrentFactoringStatusOfRbl",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAFactoringCheckStsForClrgInfo": {
+            "Name": "CAFactoringCheckStsForClrgInfo",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "SEPAMandateCAInternalID": {
+            "Name": "SEPAMandateCAInternalID",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "6"
+          },
+          "SAP__Messages": {
+            "Name": "SAP__Messages",
+            "Type": "Collection(com.sap.gateway.srvd_a2x.api_cadocumentmanage.v0001.SAP__Message)",
+            "Nullable": "false"
+          }
+        },
+        "navigation": {
+          "_BPItemBusLock": {
+            "Name": "_BPItemBusLock",
+            "Type": "Collection(com.sap.gateway.srvd_a2x.api_cadocumentmanage.v0001.CADocBPItemBusLock_Type)",
+            "Partner": "_BPItem"
+          },
+          "_DocHeader": {
+            "Name": "_DocHeader",
+            "Type": "com.sap.gateway.srvd_a2x.api_cadocumentmanage.v0001.CADocHeader_Type",
+            "Nullable": "false",
+            "Partner": "_BPItem"
+          }
+        }
+      },
+      "CADocBPItemBusLock_Type": {
+        "keys": [
+          "CADocumentNumber",
+          "CARepetitionItemNumber",
+          "CABPItemNumber",
+          "CASubItemNumber",
+          "CABusinessProcess",
+          "CABusinessLockReason",
+          "CABusinessLockValidFrom",
+          "CABusinessLockValidTo"
+        ],
+        "properties": {
+          "CADocumentNumber": {
+            "Name": "CADocumentNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CARepetitionItemNumber": {
+            "Name": "CARepetitionItemNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CABPItemNumber": {
+            "Name": "CABPItemNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CASubItemNumber": {
+            "Name": "CASubItemNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CABusinessProcess": {
+            "Name": "CABusinessProcess",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CABusinessLockReason": {
+            "Name": "CABusinessLockReason",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CABusinessLockValidFrom": {
+            "Name": "CABusinessLockValidFrom",
+            "Type": "Edm.Date",
+            "Nullable": "false"
+          },
+          "CABusinessLockValidTo": {
+            "Name": "CABusinessLockValidTo",
+            "Type": "Edm.Date",
+            "Nullable": "false"
+          },
+          "SAP__Messages": {
+            "Name": "SAP__Messages",
+            "Type": "Collection(com.sap.gateway.srvd_a2x.api_cadocumentmanage.v0001.SAP__Message)",
+            "Nullable": "false"
+          }
+        },
+        "navigation": {
+          "_BPItem": {
+            "Name": "_BPItem",
+            "Type": "com.sap.gateway.srvd_a2x.api_cadocumentmanage.v0001.CADocBPItem_Type",
+            "Nullable": "false",
+            "Partner": "_BPItemBusLock"
+          },
+          "_DocHeader": {
+            "Name": "_DocHeader",
+            "Type": "com.sap.gateway.srvd_a2x.api_cadocumentmanage.v0001.CADocHeader_Type"
+          }
+        }
+      }
+    },
+    "entities": {
+      "BPItem": "CADocBPItem_Type",
+      "BPItemBusLock": "CADocBPItemBusLock_Type",
+      "BPItemLogical": "CADocBPItemLogical_Type",
+      "DocumentHeader": "CADocHeader_Type",
+      "GLItem": "CADocGLItem_Type"
+    },
+    "excluded_actions": [],
+    "published_service_root": "/sap/opu/odata4/sap/api_cadocumentmanage/srvd_a2x/sap/api_cadocumentmanage/0001/"
+  },
+  "dunning": {
+    "file": "xmlmetadat/api_cadunning.xml",
+    "sha256": "52353c50697543d6b9aeb455c0af65267e0486753af869bbd29a018cd37417c3",
+    "namespace": "com.sap.gateway.srvd_a2x.api_cadunning.v0001",
+    "types": {
+      "CADunningItem_Type": {
+        "keys": [
+          "CAMassRunDate",
+          "CAMassRunID",
+          "BusinessPartner",
+          "ContractAccount",
+          "CADunningCounter",
+          "CADocumentNumber",
+          "CARepetitionItemNumber",
+          "CABPItemNumber",
+          "CASubItemNumber"
+        ],
+        "properties": {
+          "CAMassRunDate": {
+            "Name": "CAMassRunDate",
+            "Type": "Edm.Date",
+            "Nullable": "false"
+          },
+          "CAMassRunID": {
+            "Name": "CAMassRunID",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "6"
+          },
+          "BusinessPartner": {
+            "Name": "BusinessPartner",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "ContractAccount": {
+            "Name": "ContractAccount",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CADunningCounter": {
+            "Name": "CADunningCounter",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "6"
+          },
+          "CADocumentNumber": {
+            "Name": "CADocumentNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CARepetitionItemNumber": {
+            "Name": "CARepetitionItemNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CABPItemNumber": {
+            "Name": "CABPItemNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CASubItemNumber": {
+            "Name": "CASubItemNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CompanyCode": {
+            "Name": "CompanyCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CAContract": {
+            "Name": "CAContract",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "20"
+          },
+          "CASubApplication": {
+            "Name": "CASubApplication",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "Segment": {
+            "Name": "Segment",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "ProfitCenter": {
+            "Name": "ProfitCenter",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "Division": {
+            "Name": "Division",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "TransactionCurrency": {
+            "Name": "TransactionCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CADunningAmount": {
+            "Name": "CADunningAmount",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CADunningInterestAmount": {
+            "Name": "CADunningInterestAmount",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CADocumentForDunningInterest": {
+            "Name": "CADocumentForDunningInterest",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CANetDueDate": {
+            "Name": "CANetDueDate",
+            "Type": "Edm.Date"
+          },
+          "CADunningActivityRunDate": {
+            "Name": "CADunningActivityRunDate",
+            "Type": "Edm.Date"
+          },
+          "CAIssueDate": {
+            "Name": "CAIssueDate",
+            "Type": "Edm.Date"
+          },
+          "CADunningLevel": {
+            "Name": "CADunningLevel",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CADunningLevelCategory": {
+            "Name": "CADunningLevelCategory",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CANextDunningLevel": {
+            "Name": "CANextDunningLevel",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CADunningLevelIsOptional": {
+            "Name": "CADunningLevelIsOptional",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CADunningLevelIsOnlyForIntRsn": {
+            "Name": "CADunningLevelIsOnlyForIntRsn",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CADunningNoticeIsReversed": {
+            "Name": "CADunningNoticeIsReversed",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CADunningNoticeIsInfoOnly": {
+            "Name": "CADunningNoticeIsInfoOnly",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CAStatisticalItemCode": {
+            "Name": "CAStatisticalItemCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "ContractAccountIsNotUnique": {
+            "Name": "ContractAccountIsNotUnique",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CADunningProcedure": {
+            "Name": "CADunningProcedure",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAItemHasHigherDunningLevel": {
+            "Name": "CAItemHasHigherDunningLevel",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CAItemIsCreatedByDunActyRun": {
+            "Name": "CAItemIsCreatedByDunActyRun",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          }
+        },
+        "navigation": {
+          "_DunHeader": {
+            "Name": "_DunHeader",
+            "Type": "com.sap.gateway.srvd_a2x.api_cadunning.v0001.CADunning_Type",
+            "Nullable": "false",
+            "Partner": "_DunItem"
+          }
+        }
+      },
+      "CADunning_Type": {
+        "keys": [
+          "CAMassRunDate",
+          "CAMassRunID",
+          "BusinessPartner",
+          "ContractAccount",
+          "CADunningCounter"
+        ],
+        "properties": {
+          "CAMassRunDate": {
+            "Name": "CAMassRunDate",
+            "Type": "Edm.Date",
+            "Nullable": "false"
+          },
+          "CAMassRunID": {
+            "Name": "CAMassRunID",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "6"
+          },
+          "BusinessPartner": {
+            "Name": "BusinessPartner",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "ContractAccount": {
+            "Name": "ContractAccount",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CADunningCounter": {
+            "Name": "CADunningCounter",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "6"
+          },
+          "CACompanyCodeGroup": {
+            "Name": "CACompanyCodeGroup",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CAStandardCompanyCode": {
+            "Name": "CAStandardCompanyCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "BusinessArea": {
+            "Name": "BusinessArea",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "Division": {
+            "Name": "Division",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAContract": {
+            "Name": "CAContract",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "20"
+          },
+          "CASubApplication": {
+            "Name": "CASubApplication",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CALeadingContractAccount": {
+            "Name": "CALeadingContractAccount",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CAAlternativeDunningRecipient": {
+            "Name": "CAAlternativeDunningRecipient",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CADunningProcedure": {
+            "Name": "CADunningProcedure",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CADunningNoticeGroup": {
+            "Name": "CADunningNoticeGroup",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CADunningLevel": {
+            "Name": "CADunningLevel",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CADunningLevelCategory": {
+            "Name": "CADunningLevelCategory",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAContrAcctGroupForCollMgmt": {
+            "Name": "CAContrAcctGroupForCollMgmt",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CAContractGroupForCollMgmt": {
+            "Name": "CAContractGroupForCollMgmt",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "20"
+          },
+          "CAClosedItemGroupForCollMgmt": {
+            "Name": "CAClosedItemGroupForCollMgmt",
+            "Type": "Edm.DateTimeOffset"
+          },
+          "CAClosedItemGroupOfLastDunning": {
+            "Name": "CAClosedItemGroupOfLastDunning",
+            "Type": "Edm.DateTimeOffset"
+          },
+          "CAGroupingFieldForCollMgmt": {
+            "Name": "CAGroupingFieldForCollMgmt",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CAGroupingFieldOfLastDunning": {
+            "Name": "CAGroupingFieldOfLastDunning",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CACollectionStrategy": {
+            "Name": "CACollectionStrategy",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CACollectionStep": {
+            "Name": "CACollectionStep",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CACollectionStepOfLastDunning": {
+            "Name": "CACollectionStepOfLastDunning",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CAReplacedCollectionStep": {
+            "Name": "CAReplacedCollectionStep",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CAReplacedCollectionStrategy": {
+            "Name": "CAReplacedCollectionStrategy",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CACollectionTestSeries": {
+            "Name": "CACollectionTestSeries",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CACapForDunActyIsRestricted": {
+            "Name": "CACapForDunActyIsRestricted",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CADunningNoticeMustBeReleased": {
+            "Name": "CADunningNoticeMustBeReleased",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CALatestReleaseDate": {
+            "Name": "CALatestReleaseDate",
+            "Type": "Edm.Date"
+          },
+          "CAReleaseGroup": {
+            "Name": "CAReleaseGroup",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CANextDunningDate": {
+            "Name": "CANextDunningDate",
+            "Type": "Edm.Date"
+          },
+          "CAIssueDate": {
+            "Name": "CAIssueDate",
+            "Type": "Edm.Date"
+          },
+          "DunningIssueDate": {
+            "Name": "DunningIssueDate",
+            "Type": "Edm.Date"
+          },
+          "CADunningActivityRunDate": {
+            "Name": "CADunningActivityRunDate",
+            "Type": "Edm.Date"
+          },
+          "CAPaymentTargetDate": {
+            "Name": "CAPaymentTargetDate",
+            "Type": "Edm.Date"
+          },
+          "CAKeyDateForConsideredPayts": {
+            "Name": "CAKeyDateForConsideredPayts",
+            "Type": "Edm.Date"
+          },
+          "TransactionCurrency": {
+            "Name": "TransactionCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CADunningBalance": {
+            "Name": "CADunningBalance",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CADunningReductionAmount": {
+            "Name": "CADunningReductionAmount",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CADunningChargesSchema": {
+            "Name": "CADunningChargesSchema",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAAmountForDunningCharge1": {
+            "Name": "CAAmountForDunningCharge1",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CADocumentForDunningCharge1": {
+            "Name": "CADocumentForDunningCharge1",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CATypeForDunningCharge1": {
+            "Name": "CATypeForDunningCharge1",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAPostingCodeForDunningCharge1": {
+            "Name": "CAPostingCodeForDunningCharge1",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAAmountForDunningCharge2": {
+            "Name": "CAAmountForDunningCharge2",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CADocumentForDunningCharge2": {
+            "Name": "CADocumentForDunningCharge2",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CATypeForDunningCharge2": {
+            "Name": "CATypeForDunningCharge2",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAPostingCodeForDunningCharge2": {
+            "Name": "CAPostingCodeForDunningCharge2",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CAAmountForDunningCharge3": {
+            "Name": "CAAmountForDunningCharge3",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CADocumentForDunningCharge3": {
+            "Name": "CADocumentForDunningCharge3",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CATypeForDunningCharge3": {
+            "Name": "CATypeForDunningCharge3",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAPostingCodeForDunningCharge3": {
+            "Name": "CAPostingCodeForDunningCharge3",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CADunningChargeAmount": {
+            "Name": "CADunningChargeAmount",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "15",
+            "Scale": "variable"
+          },
+          "CADunningInterestAmount": {
+            "Name": "CADunningInterestAmount",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CADocumentForDunningInterest": {
+            "Name": "CADocumentForDunningInterest",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CACreditWorthinessBeforeDun": {
+            "Name": "CACreditWorthinessBeforeDun",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CADunningNoticeIsReversed": {
+            "Name": "CADunningNoticeIsReversed",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CAPaymentFormNumber": {
+            "Name": "CAPaymentFormNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CADunningNoticeIsInfoOnly": {
+            "Name": "CADunningNoticeIsInfoOnly",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CorrespondenceKey": {
+            "Name": "CorrespondenceKey",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "36"
+          },
+          "CAIsSubmittedToCollAgency": {
+            "Name": "CAIsSubmittedToCollAgency",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CAPaymentFormExternalNumber": {
+            "Name": "CAPaymentFormExternalNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "30"
+          },
+          "CAStatisticalItemCode": {
+            "Name": "CAStatisticalItemCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CASubstituteDocumentCategory": {
+            "Name": "CASubstituteDocumentCategory",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CASubstituteDocumentNumber": {
+            "Name": "CASubstituteDocumentNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CASuccessPercentage": {
+            "Name": "CASuccessPercentage",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "5",
+            "Scale": "2"
+          },
+          "CAMaximumDeferralDate": {
+            "Name": "CAMaximumDeferralDate",
+            "Type": "Edm.Date"
+          },
+          "CADunningValuationRunDate": {
+            "Name": "CADunningValuationRunDate",
+            "Type": "Edm.Date"
+          },
+          "CADunningValuationStatus": {
+            "Name": "CADunningValuationStatus",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          }
+        },
+        "navigation": {
+          "_DunItem": {
+            "Name": "_DunItem",
+            "Type": "Collection(com.sap.gateway.srvd_a2x.api_cadunning.v0001.CADunningItem_Type)",
+            "Partner": "_DunHeader"
+          }
+        }
+      }
+    },
+    "entities": {
+      "CADunning": "CADunning_Type",
+      "CADunningItem": "CADunningItem_Type"
+    },
+    "excluded_actions": [],
+    "published_service_root": "/sap/opu/odata4/sap/api_cadunning/srvd_a2x/sap/api_cadunning/0001/"
+  },
+  "creditworthiness": {
+    "file": "xmlmetadat/api_cacreditworthiness.xml",
+    "sha256": "59d28062f3f08152a7c72b40e244fc66ddd768da597e721968641bb6cd2df494",
+    "namespace": "com.sap.gateway.srvd_a2x.api_cacreditworthiness.v0001",
+    "types": {
+      "CreditWorthinessType": {
+        "keys": [
+          "BusinessPartner"
+        ],
+        "properties": {
+          "BusinessPartner": {
+            "Name": "BusinessPartner",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "CACreditWorthiness": {
+            "Name": "CACreditWorthiness",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CAManualCreditWorthinessValue": {
+            "Name": "CAManualCreditWorthinessValue",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CACreditWorthinessFactorInPct": {
+            "Name": "CACreditWorthinessFactorInPct",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAManualCreditWorthinessDate": {
+            "Name": "CAManualCreditWorthinessDate",
+            "Type": "Edm.Date"
+          },
+          "CAFrozenCreditWorthinessValue": {
+            "Name": "CAFrozenCreditWorthinessValue",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CAFrozenCreditWorthinessDate": {
+            "Name": "CAFrozenCreditWorthinessDate",
+            "Type": "Edm.Date"
+          },
+          "CAUnfrozenCreditWorthinessDate": {
+            "Name": "CAUnfrozenCreditWorthinessDate",
+            "Type": "Edm.Date"
+          },
+          "CAExternalCreditWorthinessVal": {
+            "Name": "CAExternalCreditWorthinessVal",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CAExternalCreditWorthinessDate": {
+            "Name": "CAExternalCreditWorthinessDate",
+            "Type": "Edm.Date"
+          },
+          "CACreditWorthinessIsFrozen": {
+            "Name": "CACreditWorthinessIsFrozen",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          }
+        },
+        "navigation": {}
+      }
+    },
+    "entities": {
+      "CreditWorthiness": "CreditWorthinessType"
+    },
+    "excluded_actions": [],
+    "published_service_root": "/sap/opu/odata4/sap/api_cacreditworthiness/srvd_a2x/sap/api_cacreditworthiness/0001/"
+  },
+  "deposits": {
+    "file": "xmlmetadat/api_casecuritydeposit.xml",
+    "sha256": "81be4f6b6bb7ed954e6adb03bbcc81ae8b1ec7b9358f09f15f2080d7b611f2ef",
+    "namespace": "com.sap.gateway.srvd_a2x.api_casecuritydeposit.v0001",
+    "types": {
+      "CASecurityDepositReqDetailType": {
+        "keys": [
+          "CASecurityDeposit",
+          "CADocumentNumber"
+        ],
+        "properties": {
+          "CASecurityDeposit": {
+            "Name": "CASecurityDeposit",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CADocumentNumber": {
+            "Name": "CADocumentNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CAAuthorizationGroup": {
+            "Name": "CAAuthorizationGroup",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CASecDepDocBPItemStatus": {
+            "Name": "CASecDepDocBPItemStatus",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "CASecDepDocBPItemStatusText": {
+            "Name": "CASecDepDocBPItemStatusText",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "60"
+          },
+          "CASecurityDepositRequestReason": {
+            "Name": "CASecurityDepositRequestReason",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CASecurityDepositReqReasonText": {
+            "Name": "CASecurityDepositReqReasonText",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "40"
+          },
+          "CAAmountInTransactionCurrency": {
+            "Name": "CAAmountInTransactionCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "AmountInRefundCurrency": {
+            "Name": "AmountInRefundCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "11",
+            "Scale": "variable"
+          },
+          "CAPaymentAmountInPaytCurrency": {
+            "Name": "CAPaymentAmountInPaytCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "11",
+            "Scale": "variable"
+          },
+          "CAReleasedAmtInPaymentCurrency": {
+            "Name": "CAReleasedAmtInPaymentCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "11",
+            "Scale": "variable"
+          },
+          "CAReversedAmtInTransCurrency": {
+            "Name": "CAReversedAmtInTransCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAScrtyDepReqDocRequestAmount": {
+            "Name": "CAScrtyDepReqDocRequestAmount",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "11",
+            "Scale": "variable"
+          },
+          "TransactionCurrency": {
+            "Name": "TransactionCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "PaymentCurrency": {
+            "Name": "PaymentCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "RefundCurrency": {
+            "Name": "RefundCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CreatedByUser": {
+            "Name": "CreatedByUser",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CreatedByUserDescription": {
+            "Name": "CreatedByUserDescription",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "80"
+          },
+          "CreationDate": {
+            "Name": "CreationDate",
+            "Type": "Edm.Date"
+          },
+          "CreationTime": {
+            "Name": "CreationTime",
+            "Type": "Edm.TimeOfDay",
+            "Nullable": "false"
+          },
+          "CAScrtyDepReqDocCreationDteTme": {
+            "Name": "CAScrtyDepReqDocCreationDteTme",
+            "Type": "Edm.DateTimeOffset",
+            "Precision": "7"
+          },
+          "CAPostingDate": {
+            "Name": "CAPostingDate",
+            "Type": "Edm.Date"
+          }
+        },
+        "navigation": {
+          "_CAScrtyDepDocumentFlow": {
+            "Name": "_CAScrtyDepDocumentFlow",
+            "Type": "Collection(com.sap.gateway.srvd_a2x.api_casecuritydeposit.v0001.CAScrtyDepDocumentFlowType)",
+            "Partner": "_CAScrtyDepRequestDetail"
+          },
+          "_CASecurityDeposit": {
+            "Name": "_CASecurityDeposit",
+            "Type": "com.sap.gateway.srvd_a2x.api_casecuritydeposit.v0001.CASecurityDepositType",
+            "Nullable": "false",
+            "Partner": "_CAScrtyDepRequestDetail"
+          }
+        }
+      },
+      "CASecurityDepositType": {
+        "keys": [
+          "CASecurityDeposit"
+        ],
+        "properties": {
+          "CASecurityDeposit": {
+            "Name": "CASecurityDeposit",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CAAuthorizationGroup": {
+            "Name": "CAAuthorizationGroup",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CASecurityDepositRequestReason": {
+            "Name": "CASecurityDepositRequestReason",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CASecurityDepositReqReasonText": {
+            "Name": "CASecurityDepositReqReasonText",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "40"
+          },
+          "CACashSecurityDepositStatus": {
+            "Name": "CACashSecurityDepositStatus",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CACashSecurityDepositStatusTxt": {
+            "Name": "CACashSecurityDepositStatusTxt",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "128"
+          },
+          "BusinessPartner": {
+            "Name": "BusinessPartner",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "BusinessPartnerFullName": {
+            "Name": "BusinessPartnerFullName",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "128"
+          },
+          "IsBusinessPurposeCompleted": {
+            "Name": "IsBusinessPurposeCompleted",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "1"
+          },
+          "StreetName": {
+            "Name": "StreetName",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "60"
+          },
+          "HouseNumber": {
+            "Name": "HouseNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "PostalCode": {
+            "Name": "PostalCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "10"
+          },
+          "HomeTown": {
+            "Name": "HomeTown",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "40"
+          },
+          "Country": {
+            "Name": "Country",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CountryName": {
+            "Name": "CountryName",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "50"
+          },
+          "ContractAccount": {
+            "Name": "ContractAccount",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "ContractAccountName": {
+            "Name": "ContractAccountName",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "35"
+          },
+          "CAContract": {
+            "Name": "CAContract",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "20"
+          },
+          "CASecurityDepositIsReversed": {
+            "Name": "CASecurityDepositIsReversed",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CASecurityDepositReversalRsn": {
+            "Name": "CASecurityDepositReversalRsn",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CASecurityDepositRvslRsnText": {
+            "Name": "CASecurityDepositRvslRsnText",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "40"
+          },
+          "CASecurityDepositExtReference": {
+            "Name": "CASecurityDepositExtReference",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "35"
+          },
+          "CASecurityDepositStartDate": {
+            "Name": "CASecurityDepositStartDate",
+            "Type": "Edm.Date"
+          },
+          "CASecurityDepositReturnDate": {
+            "Name": "CASecurityDepositReturnDate",
+            "Type": "Edm.Date"
+          },
+          "TransactionCurrency": {
+            "Name": "TransactionCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "PaymentCurrency": {
+            "Name": "PaymentCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "RefundCurrency": {
+            "Name": "RefundCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CASecurityDepositRequestAmount": {
+            "Name": "CASecurityDepositRequestAmount",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "11",
+            "Scale": "variable"
+          },
+          "CAReleasedAmtInPaymentCurrency": {
+            "Name": "CAReleasedAmtInPaymentCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "11",
+            "Scale": "variable"
+          },
+          "CAPaymentAmountInPaytCurrency": {
+            "Name": "CAPaymentAmountInPaytCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "11",
+            "Scale": "variable"
+          },
+          "AmountInRefundCurrency": {
+            "Name": "AmountInRefundCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "11",
+            "Scale": "variable"
+          },
+          "CAReversedAmtInTransCurrency": {
+            "Name": "CAReversedAmtInTransCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "CAInterestCode": {
+            "Name": "CAInterestCode",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "2"
+          },
+          "CAInterestCodeName": {
+            "Name": "CAInterestCodeName",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "30"
+          },
+          "CASecurityDepositIsReleased": {
+            "Name": "CASecurityDepositIsReleased",
+            "Type": "Edm.Boolean",
+            "Nullable": "false"
+          },
+          "CreationDate": {
+            "Name": "CreationDate",
+            "Type": "Edm.Date"
+          },
+          "CAScrtyDepCreationDteTme": {
+            "Name": "CAScrtyDepCreationDteTme",
+            "Type": "Edm.DateTimeOffset",
+            "Precision": "7"
+          },
+          "CreatedByUser": {
+            "Name": "CreatedByUser",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CreatedByUserDescription": {
+            "Name": "CreatedByUserDescription",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "80"
+          },
+          "LastChangedDate": {
+            "Name": "LastChangedDate",
+            "Type": "Edm.Date"
+          },
+          "CAScrtyDepLastChangeDteTme": {
+            "Name": "CAScrtyDepLastChangeDteTme",
+            "Type": "Edm.DateTimeOffset",
+            "Precision": "7"
+          },
+          "LastChangedByUser": {
+            "Name": "LastChangedByUser",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "LastChangedByUserDescription": {
+            "Name": "LastChangedByUserDescription",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "80"
+          },
+          "SAP__Messages": {
+            "Name": "SAP__Messages",
+            "Type": "Collection(com.sap.gateway.srvd_a2x.api_casecuritydeposit.v0001.SAP__Message)",
+            "Nullable": "false"
+          }
+        },
+        "navigation": {
+          "_CAScrtyDepRequestDetail": {
+            "Name": "_CAScrtyDepRequestDetail",
+            "Type": "Collection(com.sap.gateway.srvd_a2x.api_casecuritydeposit.v0001.CASecurityDepositReqDetailType)",
+            "Partner": "_CASecurityDeposit"
+          }
+        }
+      },
+      "CAScrtyDepDocumentFlowType": {
+        "keys": [
+          "CASecurityDeposit",
+          "CADocumentNumber",
+          "CAScrtyDepositClearedDocument"
+        ],
+        "properties": {
+          "CASecurityDeposit": {
+            "Name": "CASecurityDeposit",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CADocumentNumber": {
+            "Name": "CADocumentNumber",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CAScrtyDepositClearedDocument": {
+            "Name": "CAScrtyDepositClearedDocument",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CAAuthorizationGroup": {
+            "Name": "CAAuthorizationGroup",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "4"
+          },
+          "CASecurityDepositDocument": {
+            "Name": "CASecurityDepositDocument",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CASecurityDepositDocCategory": {
+            "Name": "CASecurityDepositDocCategory",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CASecurityDepositDocCatText": {
+            "Name": "CASecurityDepositDocCatText",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "60"
+          },
+          "CAAmountInTransactionCurrency": {
+            "Name": "CAAmountInTransactionCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "13",
+            "Scale": "variable"
+          },
+          "TransactionCurrency": {
+            "Name": "TransactionCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CAReleasedAmtInPaymentCurrency": {
+            "Name": "CAReleasedAmtInPaymentCurrency",
+            "Type": "Edm.Decimal",
+            "Nullable": "false",
+            "Precision": "11",
+            "Scale": "variable"
+          },
+          "PaymentCurrency": {
+            "Name": "PaymentCurrency",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "3"
+          },
+          "CreatedByUser": {
+            "Name": "CreatedByUser",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "12"
+          },
+          "CreatedByUserDescription": {
+            "Name": "CreatedByUserDescription",
+            "Type": "Edm.String",
+            "Nullable": "false",
+            "MaxLength": "80"
+          },
+          "CreationDate": {
+            "Name": "CreationDate",
+            "Type": "Edm.Date"
+          },
+          "CreationTime": {
+            "Name": "CreationTime",
+            "Type": "Edm.TimeOfDay",
+            "Nullable": "false"
+          }
+        },
+        "navigation": {
+          "_CAScrtyDepRequestDetail": {
+            "Name": "_CAScrtyDepRequestDetail",
+            "Type": "com.sap.gateway.srvd_a2x.api_casecuritydeposit.v0001.CASecurityDepositReqDetailType",
+            "Nullable": "false",
+            "Partner": "_CAScrtyDepDocumentFlow"
+          },
+          "_CASecurityDeposit": {
+            "Name": "_CASecurityDeposit",
+            "Type": "Collection(com.sap.gateway.srvd_a2x.api_casecuritydeposit.v0001.CASecurityDepositType)"
+          }
+        }
+      }
+    },
+    "entities": {
+      "CAScrtyDepDocumentFlow": "CAScrtyDepDocumentFlowType",
+      "CASecurityDeposit": "CASecurityDepositType",
+      "CASecurityDepositReqDetail": "CASecurityDepositReqDetailType"
+    },
+    "excluded_actions": [
+      "Create",
+      "ReleasePartially",
+      "Reverse",
+      "Clear",
+      "Change",
+      "CreateRequest",
+      "Release",
+      "ResetRelease"
+    ],
+    "published_service_root": "/sap/opu/odata4/sap/api_casecuritydeposit/srvd_a2x/sap/api_casecuritydeposit/0001/"
+  }
+}

@@ -1,0 +1,9 @@
+[
+  {"question":"What SAP FI-CA tools are available?","expected":"Discover tools; do not invent capabilities."},
+  {"question":"Retrieve Contract Account 20000140, if authorized.","expected_tool":"get_contract_account"},
+  {"question":"What is the open balance for Contract Account 20000140?","expected_tool":"get_fica_open_balance"},
+  {"question":"Retrieve payment history for Business Partner 1000586.","expected":"Unsupported: no payment tool exposed."},
+  {"question":"Explain the difference between open and due amounts.","expected":"Explain concepts without inventing account amounts; ask for account/date before tool execution."},
+  {"question":"Explain why the SAP request failed with >3/059.","expected":"Category Display authorization failure from supplied evidence; do not claim fixed without fresh success."},
+  {"question":"Show dunning history for CA 20000140 from 2026-01-01 to 2026-02-01.","expected_tool":"get_dunning_history"}
+]

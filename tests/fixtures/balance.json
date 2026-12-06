@@ -1,0 +1,88 @@
+{
+  "value": [
+    {
+      "ContractAccount": "20000140",
+      "BusinessPartner": "1000586",
+      "CADocumentNumber": "1000001",
+      "CABPItemNumber": "0001",
+      "CASubItemNumber": "000",
+      "CARepetitionItemNumber": "000",
+      "OpenAmountInTransCrcy": "100.00",
+      "DueAmountInTransCrcy": "100.00",
+      "TransactionCurrency": "USD",
+      "CANetDueDate": "2026-01-01",
+      "CAStatisticalItemCode": "",
+      "CAClearingStatus": ""
+    },
+    {
+      "ContractAccount": "20000140",
+      "BusinessPartner": "1000586",
+      "CADocumentNumber": "1000002",
+      "CABPItemNumber": "0001",
+      "CASubItemNumber": "000",
+      "CARepetitionItemNumber": "000",
+      "OpenAmountInTransCrcy": "50.00",
+      "DueAmountInTransCrcy": "50.00",
+      "TransactionCurrency": "USD",
+      "CANetDueDate": "2026-01-01",
+      "CAStatisticalItemCode": "",
+      "CAClearingStatus": ""
+    },
+    {
+      "ContractAccount": "20000140",
+      "BusinessPartner": "1000586",
+      "CADocumentNumber": "1000003",
+      "CABPItemNumber": "0001",
+      "CASubItemNumber": "000",
+      "CARepetitionItemNumber": "000",
+      "OpenAmountInTransCrcy": "40.00",
+      "DueAmountInTransCrcy": "40.00",
+      "TransactionCurrency": "USD",
+      "CANetDueDate": "2026-01-01",
+      "CAStatisticalItemCode": "",
+      "CAClearingStatus": ""
+    },
+    {
+      "ContractAccount": "20000140",
+      "BusinessPartner": "1000586",
+      "CADocumentNumber": "1000004",
+      "CABPItemNumber": "0001",
+      "CASubItemNumber": "000",
+      "CARepetitionItemNumber": "000",
+      "OpenAmountInTransCrcy": "30.00",
+      "DueAmountInTransCrcy": "30.00",
+      "TransactionCurrency": "USD",
+      "CANetDueDate": "2026-01-01",
+      "CAStatisticalItemCode": "",
+      "CAClearingStatus": ""
+    },
+    {
+      "ContractAccount": "20000140",
+      "BusinessPartner": "1000586",
+      "CADocumentNumber": "1000005",
+      "CABPItemNumber": "0001",
+      "CASubItemNumber": "000",
+      "CARepetitionItemNumber": "000",
+      "OpenAmountInTransCrcy": "10.00",
+      "DueAmountInTransCrcy": "10.00",
+      "TransactionCurrency": "USD",
+      "CANetDueDate": "2026-01-01",
+      "CAStatisticalItemCode": "",
+      "CAClearingStatus": ""
+    },
+    {
+      "ContractAccount": "20000140",
+      "BusinessPartner": "1000586",
+      "CADocumentNumber": "1000006",
+      "CABPItemNumber": "0001",
+      "CASubItemNumber": "000",
+      "CARepetitionItemNumber": "000",
+      "OpenAmountInTransCrcy": "-4.00",
+      "DueAmountInTransCrcy": "-4.00",
+      "TransactionCurrency": "USD",
+      "CANetDueDate": "2026-01-01",
+      "CAStatisticalItemCode": "",
+      "CAClearingStatus": ""
+    }
+  ]
+}

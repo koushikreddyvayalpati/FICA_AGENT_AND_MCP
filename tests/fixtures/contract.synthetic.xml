@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- SYNTHETIC compiler fixture. NOT the actual SAP metadata or full function signature. -->
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Version="4.0">
+ <edmx:DataServices><Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="Synthetic" Alias="SAP__self">
+  <EntityType Name="ContractAccountType"><Key><PropertyRef Name="ContractAccount"/></Key><Property Name="ContractAccount" Type="Edm.String"/></EntityType>
+  <EntityContainer Name="Container"><EntitySet Name="ContractAccount" EntityType="Synthetic.ContractAccountType"/></EntityContainer>
+  <Function Name="RetrieveAccountBalance" IsBound="true">
+   <Parameter Name="_it" Type="Synthetic.ContractAccountType"/>
+   <Parameter Name="BusinessPartner" Type="Edm.String"/>
+   <Parameter Name="CompanyCode" Type="Edm.String"/>
+   <Parameter Name="ClearedDocItemsAreSelected" Type="Edm.Boolean"/>
+   <Parameter Name="StatisticalDocItemsAreSelected" Type="Edm.Boolean"/>
+   <Parameter Name="DocOpenItemReconstructionDate" Type="Edm.Date"/>
+  </Function>
+ </Schema></edmx:DataServices>
+</edmx:Edmx>

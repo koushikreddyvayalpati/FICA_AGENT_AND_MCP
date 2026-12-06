@@ -1,0 +1,207 @@
+{
+  "generated_at": "2026-11-12T14:54:10.152246+00:00",
+  "protocol_version": "2025-11-25",
+  "pytest": {
+    "tests": 154,
+    "passed": 153,
+    "skipped": 1,
+    "failures": 0,
+    "errors": 0
+  },
+  "mock_tools": [
+    {
+      "source_tool": "get_contract_account",
+      "status": "PASS",
+      "classification": "success"
+    },
+    {
+      "source_tool": "get_fica_open_balance",
+      "status": "PASS",
+      "classification": "success"
+    },
+    {
+      "source_tool": "get_fica_due_balance",
+      "status": "PASS",
+      "classification": "success"
+    },
+    {
+      "source_tool": "get_fica_balance_breakdown",
+      "status": "PASS",
+      "classification": "success"
+    },
+    {
+      "source_tool": "get_dunning_history",
+      "status": "PASS",
+      "classification": "success"
+    },
+    {
+      "source_tool": "get_dunning_items",
+      "status": "PASS",
+      "classification": "success"
+    }
+  ],
+  "mock_checks": [
+    {
+      "case": "invalid_identifier",
+      "status": "PASS"
+    },
+    {
+      "case": "unauthorized_account",
+      "status": "PASS"
+    },
+    {
+      "case": "write_not_exposed",
+      "status": "PASS"
+    },
+    {
+      "case": "empty_result",
+      "status": "PASS"
+    },
+    {
+      "case": "concurrent_precision",
+      "status": "PASS"
+    }
+  ],
+  "other_checks": [
+    {
+      "check": "lint_and_format",
+      "status": "PASS",
+      "detail": "cached Ruff 0.11.12"
+    },
+    {
+      "check": "client_type_check_imports_skipped",
+      "status": "PASS",
+      "detail": "Historical check of five client files; new live launcher not included"
+    },
+    {
+      "check": "full_strict_type_check",
+      "status": "BLOCKED",
+      "detail": "cached mypy internal error in dependency; missing jsonschema stubs"
+    },
+    {
+      "check": "offline_agent_mock_planner",
+      "status": "PASS",
+      "detail": "no real model inference"
+    },
+    {
+      "check": "official_inspector",
+      "status": "BLOCKED",
+      "detail": "npm DNS unavailable; loopback binding prohibited"
+    },
+    {
+      "check": "vscode_agent",
+      "status": "BLOCKED",
+      "detail": "configuration supplied; no network demo or authenticated agent test"
+    },
+    {
+      "check": "langgraph_runtime",
+      "status": "BLOCKED",
+      "detail": "uuid_utils cached native module incompatible with Python 3.13"
+    },
+    {
+      "check": "real_model_provider",
+      "status": "NOT TESTED",
+      "detail": "no provider credentials used"
+    },
+    {
+      "check": "fresh_live_sap_business_read",
+      "status": "BLOCKED",
+      "detail": "Live launcher implemented; real startup attempted but SAPConnectionError before metadata. No fresh successful live business response."
+    },
+    {
+      "check": "certificate_mapped_sap_user",
+      "status": "BLOCKED",
+      "detail": "requires SAP-side request/authorization logs"
+    }
+  ],
+  "expected_negative_call_events": [
+    {
+      "request_id": "d23d55b1-9c2d-4bb5-bb94-a79ae05233f9",
+      "source_tool": "get_contract_account",
+      "mode": "mock",
+      "arguments": {
+        "contract_account": "[REDACTED]"
+      },
+      "sap_error_code": null,
+      "sap_transaction_id": null,
+      "server_correlation_id": null,
+      "grounded": false,
+      "status": "FAIL",
+      "classification": "invalid_input",
+      "latency_ms": 0.017,
+      "output": null
+    },
+    {
+      "request_id": "639d0959-aacb-4697-a1a8-6226a8af2180",
+      "source_tool": "get_contract_account",
+      "mode": "mock",
+      "arguments": {
+        "contract_account": "[REDACTED]"
+      },
+      "sap_error_code": null,
+      "sap_transaction_id": null,
+      "server_correlation_id": null,
+      "grounded": false,
+      "status": "FAIL",
+      "classification": "AccountAccessDenied",
+      "latency_ms": 5.053,
+      "output": null
+    },
+    {
+      "request_id": "308dc935-2e54-4a34-adb2-b0ee2bee95df",
+      "source_tool": "PayByPaymentCard",
+      "mode": "mock",
+      "arguments": {},
+      "sap_error_code": null,
+      "sap_transaction_id": null,
+      "server_correlation_id": null,
+      "grounded": false,
+      "status": "BLOCKED",
+      "classification": "unapproved_or_unavailable_tool",
+      "latency_ms": 0.001,
+      "output": null
+    }
+  ],
+  "live_sap_validated": false,
+  "live_adapter_simulated_transport": {
+    "status": "PASS",
+    "tests": 20,
+    "detail": "Signed MCP through live adapter with MockTransport SAP responses; signature validation, three tools, scope enforcement, errors, timeout, cleanup. Not live SAP validation."
+  },
+  "customer_consultant_extensions": {
+    "status": "PASS",
+    "mock_transport_tests": 7,
+    "fresh_live_validation": "NOT TESTED",
+    "tools": [
+      "get_contract_account",
+      "get_fica_open_items",
+      "get_fica_aging"
+    ]
+  },
+  "user_supplied_live_evidence": {
+    "tools": [
+      "get_fica_open_balance",
+      "get_fica_due_balance"
+    ],
+    "status": "HTTP 200 and success audit",
+    "amount_reconciliation": "NOT TESTED; no amounts in supplied logs"
+  },
+  "consultant_all_accounts": {
+    "status": "PASS",
+    "tests": 7,
+    "transport": "simulated SAP",
+    "scope": "Explicit loopback consultant opt-in; any CA within one configured company. BP optional with scoped SAP discovery; balance ambiguity requires selection; customer and production scopes unchanged",
+    "fresh_live_validation": "NOT TESTED"
+  },
+  "optional_bp_resolution": {
+    "status": "PASS",
+    "transport": "simulated SAP",
+    "cases": [
+      "zero BPs",
+      "one BP",
+      "multiple BPs",
+      "identity and rate checks before discovery"
+    ],
+    "fresh_live_validation": "NOT TESTED"
+  }
+}

@@ -1,0 +1,945 @@
+{
+  "mode": "offline_supplied_metadata",
+  "live_sap_validated": false,
+  "tools": [
+    {
+      "name": "get_fica_payment_history",
+      "description": "LIVE SAP: Payment history: scoped payment item records, not a payment-header total. Requires display_currency and a creation-date range. Never performs payment actions.",
+      "inputSchema": {
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,12}$",
+            "title": "Contract Account",
+            "type": "string"
+          },
+          "display_currency": {
+            "pattern": "^[A-Z]{3}$",
+            "title": "Display Currency",
+            "type": "string"
+          },
+          "from_date": {
+            "format": "date",
+            "title": "From Date",
+            "type": "string"
+          },
+          "to_date": {
+            "format": "date",
+            "title": "To Date",
+            "type": "string"
+          },
+          "business_partner": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9]{1,10}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Business Partner"
+          },
+          "limit": {
+            "default": 20,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "contract_account",
+          "display_currency",
+          "from_date",
+          "to_date"
+        ],
+        "title": "get_fica_payment_historyArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Contract Account",
+            "type": "string"
+          },
+          "business_partner": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Business Partner",
+            "type": "string"
+          },
+          "source_entity": {
+            "title": "Source Entity",
+            "type": "string"
+          },
+          "calculation_source": {
+            "title": "Calculation Source",
+            "type": "string"
+          },
+          "scope": {
+            "title": "Scope",
+            "type": "string"
+          },
+          "records": {
+            "items": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "object"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "total_record_count": {
+            "title": "Total Record Count",
+            "type": "integer"
+          },
+          "truncated": {
+            "title": "Truncated",
+            "type": "boolean"
+          },
+          "record_status": {
+            "enum": [
+              "records",
+              "no_records"
+            ],
+            "title": "Record Status",
+            "type": "string"
+          },
+          "amounts_aggregated": {
+            "const": false,
+            "default": false,
+            "title": "Amounts Aggregated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "contract_account",
+          "business_partner",
+          "source_entity",
+          "calculation_source",
+          "scope",
+          "records",
+          "total_record_count",
+          "truncated",
+          "record_status"
+        ],
+        "title": "ScopedRecords",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_fica_invoice_items",
+      "description": "LIVE SAP: Invoice items scoped to account, partner and company. Requires display_currency and a creation-date range; preserves transaction and display amounts separately.",
+      "inputSchema": {
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,12}$",
+            "title": "Contract Account",
+            "type": "string"
+          },
+          "display_currency": {
+            "pattern": "^[A-Z]{3}$",
+            "title": "Display Currency",
+            "type": "string"
+          },
+          "from_date": {
+            "format": "date",
+            "title": "From Date",
+            "type": "string"
+          },
+          "to_date": {
+            "format": "date",
+            "title": "To Date",
+            "type": "string"
+          },
+          "business_partner": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9]{1,10}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Business Partner"
+          },
+          "limit": {
+            "default": 20,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "contract_account",
+          "display_currency",
+          "from_date",
+          "to_date"
+        ],
+        "title": "get_fica_invoice_itemsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Contract Account",
+            "type": "string"
+          },
+          "business_partner": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Business Partner",
+            "type": "string"
+          },
+          "source_entity": {
+            "title": "Source Entity",
+            "type": "string"
+          },
+          "calculation_source": {
+            "title": "Calculation Source",
+            "type": "string"
+          },
+          "scope": {
+            "title": "Scope",
+            "type": "string"
+          },
+          "records": {
+            "items": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "object"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "total_record_count": {
+            "title": "Total Record Count",
+            "type": "integer"
+          },
+          "truncated": {
+            "title": "Truncated",
+            "type": "boolean"
+          },
+          "record_status": {
+            "enum": [
+              "records",
+              "no_records"
+            ],
+            "title": "Record Status",
+            "type": "string"
+          },
+          "amounts_aggregated": {
+            "const": false,
+            "default": false,
+            "title": "Amounts Aggregated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "contract_account",
+          "business_partner",
+          "source_entity",
+          "calculation_source",
+          "scope",
+          "records",
+          "total_record_count",
+          "truncated",
+          "record_status"
+        ],
+        "title": "ScopedRecords",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_fica_document_items",
+      "description": "LIVE SAP: Read authorized BP items for a specific document_number and Contract Account. Does not expose document-wide headers, other-account items, GL items or business locks.",
+      "inputSchema": {
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,12}$",
+            "title": "Contract Account",
+            "type": "string"
+          },
+          "document_number": {
+            "pattern": "^[0-9]{1,12}$",
+            "title": "Document Number",
+            "type": "string"
+          },
+          "business_partner": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9]{1,10}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Business Partner"
+          },
+          "limit": {
+            "default": 20,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "contract_account",
+          "document_number"
+        ],
+        "title": "get_fica_document_itemsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Contract Account",
+            "type": "string"
+          },
+          "business_partner": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Business Partner",
+            "type": "string"
+          },
+          "source_entity": {
+            "title": "Source Entity",
+            "type": "string"
+          },
+          "calculation_source": {
+            "title": "Calculation Source",
+            "type": "string"
+          },
+          "scope": {
+            "title": "Scope",
+            "type": "string"
+          },
+          "records": {
+            "items": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "object"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "total_record_count": {
+            "title": "Total Record Count",
+            "type": "integer"
+          },
+          "truncated": {
+            "title": "Truncated",
+            "type": "boolean"
+          },
+          "record_status": {
+            "enum": [
+              "records",
+              "no_records"
+            ],
+            "title": "Record Status",
+            "type": "string"
+          },
+          "amounts_aggregated": {
+            "const": false,
+            "default": false,
+            "title": "Amounts Aggregated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "contract_account",
+          "business_partner",
+          "source_entity",
+          "calculation_source",
+          "scope",
+          "records",
+          "total_record_count",
+          "truncated",
+          "record_status"
+        ],
+        "title": "ScopedRecords",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_fica_documents",
+      "description": "LIVE SAP: List all authorized document BP items for a Contract Account within an inclusive posting-date range (maximum 366 days), including open and cleared items. No document number required. Follows SAP pagination; fails if retrieval bounds prevent completeness. Rows are items, not unique documents or PDFs. Clearing status is returned as currently recorded, not reconstructed as of a past date.",
+      "inputSchema": {
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,12}$",
+            "title": "Contract Account",
+            "type": "string"
+          },
+          "from_date": {
+            "format": "date",
+            "title": "From Date",
+            "type": "string"
+          },
+          "to_date": {
+            "format": "date",
+            "title": "To Date",
+            "type": "string"
+          },
+          "business_partner": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9]{1,10}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Business Partner"
+          }
+        },
+        "required": [
+          "contract_account",
+          "from_date",
+          "to_date"
+        ],
+        "title": "list_fica_documentsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Contract Account",
+            "type": "string"
+          },
+          "business_partner": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Business Partner",
+            "type": "string"
+          },
+          "source_entity": {
+            "title": "Source Entity",
+            "type": "string"
+          },
+          "calculation_source": {
+            "title": "Calculation Source",
+            "type": "string"
+          },
+          "scope": {
+            "title": "Scope",
+            "type": "string"
+          },
+          "records": {
+            "items": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "object"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "total_record_count": {
+            "title": "Total Record Count",
+            "type": "integer"
+          },
+          "truncated": {
+            "title": "Truncated",
+            "type": "boolean"
+          },
+          "record_status": {
+            "enum": [
+              "records",
+              "no_records"
+            ],
+            "title": "Record Status",
+            "type": "string"
+          },
+          "amounts_aggregated": {
+            "const": false,
+            "default": false,
+            "title": "Amounts Aggregated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "contract_account",
+          "business_partner",
+          "source_entity",
+          "calculation_source",
+          "scope",
+          "records",
+          "total_record_count",
+          "truncated",
+          "record_status"
+        ],
+        "title": "ScopedRecords",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_dunning_history",
+      "description": "LIVE SAP: Item-level dunning run history scoped to account, partner and company over a run-date range. Includes reversed flags. Not notice-wide balances or totals; no header amounts.",
+      "inputSchema": {
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,12}$",
+            "title": "Contract Account",
+            "type": "string"
+          },
+          "from_date": {
+            "format": "date",
+            "title": "From Date",
+            "type": "string"
+          },
+          "to_date": {
+            "format": "date",
+            "title": "To Date",
+            "type": "string"
+          },
+          "business_partner": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9]{1,10}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Business Partner"
+          },
+          "limit": {
+            "default": 20,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "contract_account",
+          "from_date",
+          "to_date"
+        ],
+        "title": "get_dunning_historyArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Contract Account",
+            "type": "string"
+          },
+          "business_partner": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Business Partner",
+            "type": "string"
+          },
+          "source_entity": {
+            "title": "Source Entity",
+            "type": "string"
+          },
+          "calculation_source": {
+            "title": "Calculation Source",
+            "type": "string"
+          },
+          "scope": {
+            "title": "Scope",
+            "type": "string"
+          },
+          "records": {
+            "items": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "object"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "total_record_count": {
+            "title": "Total Record Count",
+            "type": "integer"
+          },
+          "truncated": {
+            "title": "Truncated",
+            "type": "boolean"
+          },
+          "record_status": {
+            "enum": [
+              "records",
+              "no_records"
+            ],
+            "title": "Record Status",
+            "type": "string"
+          },
+          "amounts_aggregated": {
+            "const": false,
+            "default": false,
+            "title": "Amounts Aggregated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "contract_account",
+          "business_partner",
+          "source_entity",
+          "calculation_source",
+          "scope",
+          "records",
+          "total_record_count",
+          "truncated",
+          "record_status"
+        ],
+        "title": "ScopedRecords",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_fica_creditworthiness",
+      "description": "LIVE SAP: Read BP-wide SAP creditworthiness values verbatim; no generated credit assessment. Requires an explicit trusted business_partner_wide_read grant in addition to account access.",
+      "inputSchema": {
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,12}$",
+            "title": "Contract Account",
+            "type": "string"
+          },
+          "business_partner": {
+            "pattern": "^[0-9]{1,10}$",
+            "title": "Business Partner",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract_account",
+          "business_partner"
+        ],
+        "title": "get_fica_creditworthinessArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Contract Account",
+            "type": "string"
+          },
+          "business_partner": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Business Partner",
+            "type": "string"
+          },
+          "source_entity": {
+            "title": "Source Entity",
+            "type": "string"
+          },
+          "calculation_source": {
+            "title": "Calculation Source",
+            "type": "string"
+          },
+          "scope": {
+            "title": "Scope",
+            "type": "string"
+          },
+          "records": {
+            "items": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "object"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "total_record_count": {
+            "title": "Total Record Count",
+            "type": "integer"
+          },
+          "truncated": {
+            "title": "Truncated",
+            "type": "boolean"
+          },
+          "record_status": {
+            "enum": [
+              "records",
+              "no_records"
+            ],
+            "title": "Record Status",
+            "type": "string"
+          },
+          "amounts_aggregated": {
+            "const": false,
+            "default": false,
+            "title": "Amounts Aggregated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "contract_account",
+          "business_partner",
+          "source_entity",
+          "calculation_source",
+          "scope",
+          "records",
+          "total_record_count",
+          "truncated",
+          "record_status"
+        ],
+        "title": "ScopedRecords",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_fica_security_deposits",
+      "description": "LIVE SAP: Read account-wide security deposits within a creation-date range. Metadata has no company field; requires explicit trusted account_wide_read permission. No release/create/clear actions.",
+      "inputSchema": {
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,12}$",
+            "title": "Contract Account",
+            "type": "string"
+          },
+          "from_date": {
+            "format": "date",
+            "title": "From Date",
+            "type": "string"
+          },
+          "to_date": {
+            "format": "date",
+            "title": "To Date",
+            "type": "string"
+          },
+          "business_partner": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9]{1,10}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Business Partner"
+          },
+          "limit": {
+            "default": 20,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "contract_account",
+          "from_date",
+          "to_date"
+        ],
+        "title": "get_fica_security_depositsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "contract_account": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Contract Account",
+            "type": "string"
+          },
+          "business_partner": {
+            "pattern": "^[0-9]{1,20}$",
+            "title": "Business Partner",
+            "type": "string"
+          },
+          "source_entity": {
+            "title": "Source Entity",
+            "type": "string"
+          },
+          "calculation_source": {
+            "title": "Calculation Source",
+            "type": "string"
+          },
+          "scope": {
+            "title": "Scope",
+            "type": "string"
+          },
+          "records": {
+            "items": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "object"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "total_record_count": {
+            "title": "Total Record Count",
+            "type": "integer"
+          },
+          "truncated": {
+            "title": "Truncated",
+            "type": "boolean"
+          },
+          "record_status": {
+            "enum": [
+              "records",
+              "no_records"
+            ],
+            "title": "Record Status",
+            "type": "string"
+          },
+          "amounts_aggregated": {
+            "const": false,
+            "default": false,
+            "title": "Amounts Aggregated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "contract_account",
+          "business_partner",
+          "source_entity",
+          "calculation_source",
+          "scope",
+          "records",
+          "total_record_count",
+          "truncated",
+          "record_status"
+        ],
+        "title": "ScopedRecords",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

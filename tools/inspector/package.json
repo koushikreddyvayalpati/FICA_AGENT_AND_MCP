@@ -1,0 +1,6 @@
+{
+  "name": "sap-fica-inspector-workflow",
+  "private": true,
+  "scripts": {"start": "mcp-inspector"},
+  "devDependencies": {"@modelcontextprotocol/inspector": "2.15.0"}
+}

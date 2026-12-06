@@ -1,0 +1,8 @@
+{
+  "payments": "/sap/opu/odata4/sap/api_cabuspartpayment/srvd_a2x/sap/api_cabuspartpayment/0001/",
+  "invoices": "/sap/opu/odata4/sap/api_cabuspartinvoice/srvd_a2x/sap/api_cabuspartinvoice/0001/",
+  "documents": "/sap/opu/odata4/sap/api_cadocumentmanage/srvd_a2x/sap/api_cadocumentmanage/0001/",
+  "dunning": "/sap/opu/odata4/sap/api_cadunning/srvd_a2x/sap/api_cadunning/0001/",
+  "creditworthiness": "/sap/opu/odata4/sap/api_cacreditworthiness/srvd_a2x/sap/api_cacreditworthiness/0001/",
+  "deposits": "/sap/opu/odata4/sap/api_casecuritydeposit/srvd_a2x/sap/api_casecuritydeposit/0001/"
+}

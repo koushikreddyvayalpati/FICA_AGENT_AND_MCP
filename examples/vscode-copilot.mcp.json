@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "sapFica": {
+      "type": "http",
+      "url": "http://localhost:8000/mcp",
+      "headers": {"Authorization": "Bearer ${MCP_ACCESS_TOKEN}"},
+      "tools": ["get_contract_account", "get_fica_open_balance", "get_fica_due_balance", "get_fica_balance_breakdown", "get_dunning_history", "get_dunning_items"]
+    }
+  }
+}

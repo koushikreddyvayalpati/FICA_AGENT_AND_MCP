@@ -1,0 +1,727 @@
+{
+  "get_fica_payment_history": {
+    "namespace": "com.sap.gateway.srvd_a2x.api_cabuspartpayment.v0001",
+    "entity_type": "BusPartPaymentItemParameters",
+    "data_type": "BusPartPaymentItemType",
+    "keys": [
+      "CADocumentContainerUUID",
+      "CADocumentContainerSqncNumber"
+    ],
+    "properties": {
+      "ContractAccount": {
+        "Name": "ContractAccount",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "12"
+      },
+      "BusinessPartner": {
+        "Name": "BusinessPartner",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "10"
+      },
+      "CompanyCode": {
+        "Name": "CompanyCode",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "4"
+      },
+      "CADocumentContainerUUID": {
+        "Name": "CADocumentContainerUUID",
+        "Type": "Edm.Guid",
+        "Nullable": "false"
+      },
+      "CADocumentContainerSqncNumber": {
+        "Name": "CADocumentContainerSqncNumber",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "6"
+      },
+      "CAPaymentDocument": {
+        "Name": "CAPaymentDocument",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "12"
+      },
+      "CreationDate": {
+        "Name": "CreationDate",
+        "Type": "Edm.Date"
+      },
+      "CAClearingReason": {
+        "Name": "CAClearingReason",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "2"
+      },
+      "CADocumentContainerInvoiceUUID": {
+        "Name": "CADocumentContainerInvoiceUUID",
+        "Type": "Edm.Guid"
+      },
+      "CADocContainerInvoiceSqncNmbr": {
+        "Name": "CADocContainerInvoiceSqncNmbr",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "6"
+      },
+      "DisplayCurrency": {
+        "Name": "DisplayCurrency",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "3"
+      },
+      "AmountInDisplayCurrency": {
+        "Name": "AmountInDisplayCurrency",
+        "Type": "Edm.Decimal",
+        "Nullable": "false",
+        "Precision": "23",
+        "Scale": "variable"
+      }
+    },
+    "parameter": {
+      "keys": [
+        "P_DisplayCurrency"
+      ],
+      "properties": {
+        "P_DisplayCurrency": {
+          "Name": "P_DisplayCurrency",
+          "Type": "Edm.String",
+          "Nullable": "false",
+          "MaxLength": "3"
+        }
+      },
+      "navigation": {
+        "Set": {
+          "Name": "Set",
+          "Type": "Collection(com.sap.gateway.srvd_a2x.api_cabuspartpayment.v0001.BusPartPaymentItemType)",
+          "Partner": "Parameters",
+          "ContainsTarget": "true"
+        }
+      }
+    },
+    "metadata_sha256": "7aa16d91f344357ec4ed539866ffc10f20f69bf5df6e3d790db6ad2af0d3c21c"
+  },
+  "get_fica_invoice_items": {
+    "namespace": "com.sap.gateway.srvd_a2x.api_cabuspartinvoice.v0001",
+    "entity_type": "BusPartInvoiceItemParameters",
+    "data_type": "BusPartInvoiceItemType",
+    "keys": [
+      "CADocumentContainerUUID",
+      "CADocumentContainerSqncNumber"
+    ],
+    "properties": {
+      "ContractAccount": {
+        "Name": "ContractAccount",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "12"
+      },
+      "BusinessPartner": {
+        "Name": "BusinessPartner",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "10"
+      },
+      "CompanyCode": {
+        "Name": "CompanyCode",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "4"
+      },
+      "CADocumentContainerUUID": {
+        "Name": "CADocumentContainerUUID",
+        "Type": "Edm.Guid",
+        "Nullable": "false"
+      },
+      "CADocumentContainerSqncNumber": {
+        "Name": "CADocumentContainerSqncNumber",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "6"
+      },
+      "CADocument": {
+        "Name": "CADocument",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "12"
+      },
+      "CreationDate": {
+        "Name": "CreationDate",
+        "Type": "Edm.Date"
+      },
+      "CAPostingDate": {
+        "Name": "CAPostingDate",
+        "Type": "Edm.Date"
+      },
+      "CANetDueDate": {
+        "Name": "CANetDueDate",
+        "Type": "Edm.Date"
+      },
+      "TransactionCurrency": {
+        "Name": "TransactionCurrency",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "3"
+      },
+      "CAAmountInTransactionCurrency": {
+        "Name": "CAAmountInTransactionCurrency",
+        "Type": "Edm.Decimal",
+        "Nullable": "false",
+        "Precision": "13",
+        "Scale": "variable"
+      },
+      "CAOpenAmountInTransactionCrcy": {
+        "Name": "CAOpenAmountInTransactionCrcy",
+        "Type": "Edm.Decimal",
+        "Nullable": "false",
+        "Precision": "14",
+        "Scale": "variable"
+      },
+      "DisplayCurrency": {
+        "Name": "DisplayCurrency",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "3"
+      },
+      "AmountInDisplayCurrency": {
+        "Name": "AmountInDisplayCurrency",
+        "Type": "Edm.Decimal",
+        "Nullable": "false",
+        "Precision": "23",
+        "Scale": "variable"
+      },
+      "OpenAmountInDisplayCrcy": {
+        "Name": "OpenAmountInDisplayCrcy",
+        "Type": "Edm.Decimal",
+        "Nullable": "false",
+        "Precision": "23",
+        "Scale": "variable"
+      }
+    },
+    "parameter": {
+      "keys": [
+        "P_DisplayCurrency"
+      ],
+      "properties": {
+        "P_DisplayCurrency": {
+          "Name": "P_DisplayCurrency",
+          "Type": "Edm.String",
+          "Nullable": "false",
+          "MaxLength": "3"
+        }
+      },
+      "navigation": {
+        "Set": {
+          "Name": "Set",
+          "Type": "Collection(com.sap.gateway.srvd_a2x.api_cabuspartinvoice.v0001.BusPartInvoiceItemType)",
+          "Partner": "Parameters",
+          "ContainsTarget": "true"
+        }
+      }
+    },
+    "metadata_sha256": "3e2bb96a94852a9602dad856aae02adfda0d0f7c6c658e70c148e2eb4c71994b"
+  },
+  "get_fica_document_items": {
+    "namespace": "com.sap.gateway.srvd_a2x.api_cadocumentmanage.v0001",
+    "entity_type": "CADocBPItem_Type",
+    "data_type": "CADocBPItem_Type",
+    "keys": [
+      "CADocumentNumber",
+      "CARepetitionItemNumber",
+      "CABPItemNumber",
+      "CASubItemNumber"
+    ],
+    "properties": {
+      "ContractAccount": {
+        "Name": "ContractAccount",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "12"
+      },
+      "BusinessPartner": {
+        "Name": "BusinessPartner",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "10"
+      },
+      "CompanyCode": {
+        "Name": "CompanyCode",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "4"
+      },
+      "CADocumentNumber": {
+        "Name": "CADocumentNumber",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "12"
+      },
+      "CABPItemNumber": {
+        "Name": "CABPItemNumber",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "4"
+      },
+      "CASubItemNumber": {
+        "Name": "CASubItemNumber",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "3"
+      },
+      "CARepetitionItemNumber": {
+        "Name": "CARepetitionItemNumber",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "3"
+      },
+      "CAMainTransaction": {
+        "Name": "CAMainTransaction",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "4"
+      },
+      "CASubTransaction": {
+        "Name": "CASubTransaction",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "4"
+      },
+      "CAPostingDate": {
+        "Name": "CAPostingDate",
+        "Type": "Edm.Date"
+      },
+      "DocumentDate": {
+        "Name": "DocumentDate",
+        "Type": "Edm.Date"
+      },
+      "CANetDueDate": {
+        "Name": "CANetDueDate",
+        "Type": "Edm.Date"
+      },
+      "TransactionCurrency": {
+        "Name": "TransactionCurrency",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "3"
+      },
+      "CAAmountInTransactionCurrency": {
+        "Name": "CAAmountInTransactionCurrency",
+        "Type": "Edm.Decimal",
+        "Nullable": "false",
+        "Precision": "13",
+        "Scale": "variable"
+      },
+      "CAClearingStatus": {
+        "Name": "CAClearingStatus",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "1"
+      },
+      "CAClearingDocumentNumber": {
+        "Name": "CAClearingDocumentNumber",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "12"
+      }
+    },
+    "parameter": null,
+    "metadata_sha256": "2218ea685b2db1c52c7957cca3e312df86c18323059a2b7eae8a9b03b7bd9476"
+  },
+  "get_dunning_history": {
+    "namespace": "com.sap.gateway.srvd_a2x.api_cadunning.v0001",
+    "entity_type": "CADunningItem_Type",
+    "data_type": "CADunningItem_Type",
+    "keys": [
+      "CAMassRunDate",
+      "CAMassRunID",
+      "BusinessPartner",
+      "ContractAccount",
+      "CADunningCounter",
+      "CADocumentNumber",
+      "CARepetitionItemNumber",
+      "CABPItemNumber",
+      "CASubItemNumber"
+    ],
+    "properties": {
+      "ContractAccount": {
+        "Name": "ContractAccount",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "12"
+      },
+      "BusinessPartner": {
+        "Name": "BusinessPartner",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "10"
+      },
+      "CompanyCode": {
+        "Name": "CompanyCode",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "4"
+      },
+      "CAMassRunDate": {
+        "Name": "CAMassRunDate",
+        "Type": "Edm.Date",
+        "Nullable": "false"
+      },
+      "CAMassRunID": {
+        "Name": "CAMassRunID",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "6"
+      },
+      "CADunningCounter": {
+        "Name": "CADunningCounter",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "6"
+      },
+      "CADocumentNumber": {
+        "Name": "CADocumentNumber",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "12"
+      },
+      "CABPItemNumber": {
+        "Name": "CABPItemNumber",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "4"
+      },
+      "CASubItemNumber": {
+        "Name": "CASubItemNumber",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "3"
+      },
+      "CARepetitionItemNumber": {
+        "Name": "CARepetitionItemNumber",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "3"
+      },
+      "CADunningLevel": {
+        "Name": "CADunningLevel",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "2"
+      },
+      "CADunningAmount": {
+        "Name": "CADunningAmount",
+        "Type": "Edm.Decimal",
+        "Nullable": "false",
+        "Precision": "13",
+        "Scale": "variable"
+      },
+      "CADunningInterestAmount": {
+        "Name": "CADunningInterestAmount",
+        "Type": "Edm.Decimal",
+        "Nullable": "false",
+        "Precision": "13",
+        "Scale": "variable"
+      },
+      "TransactionCurrency": {
+        "Name": "TransactionCurrency",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "3"
+      },
+      "CANetDueDate": {
+        "Name": "CANetDueDate",
+        "Type": "Edm.Date"
+      },
+      "CAIssueDate": {
+        "Name": "CAIssueDate",
+        "Type": "Edm.Date"
+      },
+      "CADunningNoticeIsReversed": {
+        "Name": "CADunningNoticeIsReversed",
+        "Type": "Edm.Boolean",
+        "Nullable": "false"
+      }
+    },
+    "parameter": null,
+    "metadata_sha256": "52353c50697543d6b9aeb455c0af65267e0486753af869bbd29a018cd37417c3"
+  },
+  "get_fica_creditworthiness": {
+    "namespace": "com.sap.gateway.srvd_a2x.api_cacreditworthiness.v0001",
+    "entity_type": "CreditWorthinessType",
+    "data_type": "CreditWorthinessType",
+    "keys": [
+      "BusinessPartner"
+    ],
+    "properties": {
+      "BusinessPartner": {
+        "Name": "BusinessPartner",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "10"
+      },
+      "CACreditWorthiness": {
+        "Name": "CACreditWorthiness",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "4"
+      },
+      "CAManualCreditWorthinessValue": {
+        "Name": "CAManualCreditWorthinessValue",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "4"
+      },
+      "CACreditWorthinessFactorInPct": {
+        "Name": "CACreditWorthinessFactorInPct",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "3"
+      },
+      "CAManualCreditWorthinessDate": {
+        "Name": "CAManualCreditWorthinessDate",
+        "Type": "Edm.Date"
+      },
+      "CAFrozenCreditWorthinessValue": {
+        "Name": "CAFrozenCreditWorthinessValue",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "4"
+      },
+      "CAFrozenCreditWorthinessDate": {
+        "Name": "CAFrozenCreditWorthinessDate",
+        "Type": "Edm.Date"
+      },
+      "CAUnfrozenCreditWorthinessDate": {
+        "Name": "CAUnfrozenCreditWorthinessDate",
+        "Type": "Edm.Date"
+      },
+      "CAExternalCreditWorthinessVal": {
+        "Name": "CAExternalCreditWorthinessVal",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "4"
+      },
+      "CAExternalCreditWorthinessDate": {
+        "Name": "CAExternalCreditWorthinessDate",
+        "Type": "Edm.Date"
+      },
+      "CACreditWorthinessIsFrozen": {
+        "Name": "CACreditWorthinessIsFrozen",
+        "Type": "Edm.Boolean",
+        "Nullable": "false"
+      }
+    },
+    "parameter": null,
+    "metadata_sha256": "59d28062f3f08152a7c72b40e244fc66ddd768da597e721968641bb6cd2df494"
+  },
+  "get_fica_security_deposits": {
+    "namespace": "com.sap.gateway.srvd_a2x.api_casecuritydeposit.v0001",
+    "entity_type": "CASecurityDepositType",
+    "data_type": "CASecurityDepositType",
+    "keys": [
+      "CASecurityDeposit"
+    ],
+    "properties": {
+      "CASecurityDeposit": {
+        "Name": "CASecurityDeposit",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "12"
+      },
+      "ContractAccount": {
+        "Name": "ContractAccount",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "12"
+      },
+      "BusinessPartner": {
+        "Name": "BusinessPartner",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "10"
+      },
+      "CreationDate": {
+        "Name": "CreationDate",
+        "Type": "Edm.Date"
+      },
+      "CASecurityDepositStartDate": {
+        "Name": "CASecurityDepositStartDate",
+        "Type": "Edm.Date"
+      },
+      "CASecurityDepositReturnDate": {
+        "Name": "CASecurityDepositReturnDate",
+        "Type": "Edm.Date"
+      },
+      "CASecurityDepositIsReversed": {
+        "Name": "CASecurityDepositIsReversed",
+        "Type": "Edm.Boolean",
+        "Nullable": "false"
+      },
+      "CASecurityDepositIsReleased": {
+        "Name": "CASecurityDepositIsReleased",
+        "Type": "Edm.Boolean",
+        "Nullable": "false"
+      },
+      "TransactionCurrency": {
+        "Name": "TransactionCurrency",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "3"
+      },
+      "PaymentCurrency": {
+        "Name": "PaymentCurrency",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "3"
+      },
+      "RefundCurrency": {
+        "Name": "RefundCurrency",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "3"
+      },
+      "CASecurityDepositRequestAmount": {
+        "Name": "CASecurityDepositRequestAmount",
+        "Type": "Edm.Decimal",
+        "Nullable": "false",
+        "Precision": "11",
+        "Scale": "variable"
+      },
+      "CAPaymentAmountInPaytCurrency": {
+        "Name": "CAPaymentAmountInPaytCurrency",
+        "Type": "Edm.Decimal",
+        "Nullable": "false",
+        "Precision": "11",
+        "Scale": "variable"
+      },
+      "CAReleasedAmtInPaymentCurrency": {
+        "Name": "CAReleasedAmtInPaymentCurrency",
+        "Type": "Edm.Decimal",
+        "Nullable": "false",
+        "Precision": "11",
+        "Scale": "variable"
+      },
+      "AmountInRefundCurrency": {
+        "Name": "AmountInRefundCurrency",
+        "Type": "Edm.Decimal",
+        "Nullable": "false",
+        "Precision": "11",
+        "Scale": "variable"
+      },
+      "CAReversedAmtInTransCurrency": {
+        "Name": "CAReversedAmtInTransCurrency",
+        "Type": "Edm.Decimal",
+        "Nullable": "false",
+        "Precision": "13",
+        "Scale": "variable"
+      }
+    },
+    "parameter": null,
+    "metadata_sha256": "81be4f6b6bb7ed954e6adb03bbcc81ae8b1ec7b9358f09f15f2080d7b611f2ef"
+  },
+  "list_fica_documents": {
+    "namespace": "com.sap.gateway.srvd_a2x.api_cadocumentmanage.v0001",
+    "entity_type": "CADocBPItem_Type",
+    "data_type": "CADocBPItem_Type",
+    "keys": [
+      "CADocumentNumber",
+      "CARepetitionItemNumber",
+      "CABPItemNumber",
+      "CASubItemNumber"
+    ],
+    "properties": {
+      "ContractAccount": {
+        "Name": "ContractAccount",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "12"
+      },
+      "BusinessPartner": {
+        "Name": "BusinessPartner",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "10"
+      },
+      "CompanyCode": {
+        "Name": "CompanyCode",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "4"
+      },
+      "CADocumentNumber": {
+        "Name": "CADocumentNumber",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "12"
+      },
+      "CABPItemNumber": {
+        "Name": "CABPItemNumber",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "4"
+      },
+      "CASubItemNumber": {
+        "Name": "CASubItemNumber",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "3"
+      },
+      "CARepetitionItemNumber": {
+        "Name": "CARepetitionItemNumber",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "3"
+      },
+      "CAMainTransaction": {
+        "Name": "CAMainTransaction",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "4"
+      },
+      "CASubTransaction": {
+        "Name": "CASubTransaction",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "4"
+      },
+      "CAPostingDate": {
+        "Name": "CAPostingDate",
+        "Type": "Edm.Date"
+      },
+      "DocumentDate": {
+        "Name": "DocumentDate",
+        "Type": "Edm.Date"
+      },
+      "CANetDueDate": {
+        "Name": "CANetDueDate",
+        "Type": "Edm.Date"
+      },
+      "TransactionCurrency": {
+        "Name": "TransactionCurrency",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "3"
+      },
+      "CAAmountInTransactionCurrency": {
+        "Name": "CAAmountInTransactionCurrency",
+        "Type": "Edm.Decimal",
+        "Nullable": "false",
+        "Precision": "13",
+        "Scale": "variable"
+      },
+      "CAClearingStatus": {
+        "Name": "CAClearingStatus",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "1"
+      },
+      "CAClearingDocumentNumber": {
+        "Name": "CAClearingDocumentNumber",
+        "Type": "Edm.String",
+        "Nullable": "false",
+        "MaxLength": "12"
+      }
+    },
+    "parameter": null,
+    "metadata_sha256": "2218ea685b2db1c52c7957cca3e312df86c18323059a2b7eae8a9b03b7bd9476"
+  }
+}

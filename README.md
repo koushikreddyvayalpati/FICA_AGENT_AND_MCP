@@ -22,14 +22,94 @@ Full discovered schemas are in [the schema report](docs/mcp-tool-schemas.json).
 Requires Python 3.12+ and uv. The tested interpreter was Python 3.13.5. On a machine with package-index access:
 
 ```sh
-uv sync --python 3.13
+uv sync --locked --python 3.13
 uv run python examples/mock_client.py
 uv run pytest -q
 ```
 
 The offline example creates an ephemeral RSA key, mock JWKS response, synthetic entitlements and an ASGI HTTP client. It runs the real MCP initialize/list/call exchange without opening a port, contacting SAP or weakening the production verifier. It prints explicitly synthetic business data, never its token or key.
 
-Dependency resolution could not complete in the build environment because PyPI DNS was unavailable and the cache lacked required distributions. **No `uv.lock` is supplied or claimed.** Run `uv lock`, review/audit the result, commit the lock, and change Docker dependency installation to frozen resolution before release. The cache-only verification helper in `scripts/` is specific to the implementation environment, not an installation mechanism.
+`uv.lock` is included. Use `uv sync --locked` to install the recorded dependency
+versions. The Dockerfile currently resolves dependencies separately with pip; it
+does not use this lockfile.
+
+## Fresh clone and live chat setup
+
+Install Python 3.12+ and [uv](https://docs.astral.sh/uv/getting-started/installation/),
+then run:
+
+```sh
+git clone https://github.com/koushikreddyvayalpati/FICA_AGENT_AND_MCP.git
+cd FICA_AGENT_AND_MCP
+uv sync --locked --extra agent --extra openai --extra anthropic --extra studio
+cp .env.example .env
+cp .env.agent.example .env.agent
+```
+
+For a credential-free smoke test, run `uv run --locked python examples/mock_client.py`.
+The web UI and Studio require a reachable SAP system and a model-provider key;
+they do not substitute mock results for live SAP.
+
+1. In `.env`, set `SAP_BASE_URL`, `SAP_CLIENT`, `SAP_CLIENT_CERT_PATH`,
+   `SAP_CLIENT_KEY_PATH`, and `SAP_CA_BUNDLE_PATH` to your SAP endpoint and local
+   certificate files. Obtain these from your SAP administrator. Store certificates
+   in the ignored `certs/` directory or outside this repository. The local live
+   launcher enables live mode itself. Keep OAuth placeholders for that launcher;
+   the standalone server below requires real OAuth configuration.
+2. In `.env.agent`, fill in `OPENAI_API_KEY`, or set `MCP_MODEL_PROVIDER=anthropic`
+   and fill in `ANTHROPIC_API_KEY`. Set `MCP_MODEL` if you need a specific model.
+   Keep the token-file path; the live launcher creates the short-lived token.
+3. Start the MCP server in terminal 1, replacing the example account, business
+   partner and company with your authorized values:
+
+   ```sh
+   uv run --locked fica-mcp-live --account 20000140 --business-partner 1000586 --company 1000
+   ```
+
+4. Start the chat UI in terminal 2:
+
+   ```sh
+   uv run --locked --extra agent --extra openai --extra anthropic fica-agent-ui
+   ```
+
+   Open **http://127.0.0.1:8080** and ask for a balance with an explicit account and
+   key date. Restart the MCP launcher when its 15-minute token expires.
+
+For optional Studio, keep terminal 1 running and use a third terminal:
+
+```sh
+uv run --locked --extra agent --extra studio --extra openai --extra anthropic fica-agent-server
+```
+
+Open [Studio](https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024)
+and select `sap_fica_agent`. See [the Studio guide](docs/langsmith-studio.md).
+All local interfaces use the operator's identity; keep them on loopback.
+
+Additional tools require verified SAP services and explicit approvals. Configure
+`SAP_READ_SERVICE_ROOTS` in `.env` as a single-line JSON object using
+[the service-root example](examples/sap-read-services.json), then add only the
+intended discovered tool names to `MCP_APPROVED_TOOLS` in `.env.agent`.
+See [metadata read tools](docs/metadata-read-tools.md) and
+[business-partner setup](docs/business-partner-tools.md) for service permissions.
+Consultant-wide access is an explicit option described in those guides.
+
+For the optional MCP Inspector, install Node.js/npm, then:
+
+```sh
+cd tools/inspector
+npm ci
+npm start
+```
+
+Follow [the client guide](docs/mcp-clients.md) for authentication and connection.
+
+## Files kept local
+
+`.env`, `.env.agent`, certificate stores, private keys, token files, local agent
+state, execution artifacts, logs, virtual environments and `node_modules` are
+Git-ignored. Only blank/example configuration is included. Supply your own
+credentials; never paste them into source files, README examples or commits.
+
 
 ## Network server
 
@@ -64,4 +144,3 @@ See [verification evidence](docs/verification.md), [API validation matrix](docs/
 Customer/consultant extensions and capability status: [live tool guide](docs/customer-consultant-tools.md).
 
 Business Partner master-data tools: see [setup and examples](docs/business-partner-tools.md).
-# FICA_AGENT_AND_MCP

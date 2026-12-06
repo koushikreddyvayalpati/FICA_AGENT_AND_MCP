@@ -1,0 +1,12 @@
+{
+  "inputs": [
+    {"type": "promptString", "id": "fica-mcp-token", "description": "Short-lived MCP access token (never SAP credentials)", "password": true}
+  ],
+  "servers": {
+    "sap-fica-local": {
+      "type": "http",
+      "url": "http://localhost:8000/mcp",
+      "headers": {"Authorization": "Bearer ${input:fica-mcp-token}"}
+    }
+  }
+}
